@@ -43,6 +43,7 @@ next to each other.
 
 | Page | What it covers |
 | --- | --- |
+| [Data Storage](./data-storage.md) | What the extension stores on the computer, where, and what removes it. |
 | [Commands, Views, and Settings](./commands-settings-views.md) | Every contributed command, view, welcome button, and setting, generated from `package.json`. |
 | [Development Tools](./development-tools.md) | Launch profiles and test tools that exist only in development builds. |
 

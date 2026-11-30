@@ -14,6 +14,7 @@ on the OpenCS website instead.
 | Start a local platform | [Local Platform](./contributing/local-platform.md) |
 | Understand how the code is organized | [Architecture](./explanation/architecture.md) |
 | Know exactly how a feature behaves | [Feature reference](./reference/index.md) |
+| Know what data the extension stores and where | [Data Storage](./reference/data-storage.md) |
 | Look up a command, view, or setting | [Commands, views, and settings](./reference/commands-settings-views.md) |
 | Understand how views stay up to date without too many requests | [Snapshot synchronization](./explanation/synchronization-and-request-budget.md) |
 | Understand why a design decision was made | [Architecture decisions](#architecture-decisions) |

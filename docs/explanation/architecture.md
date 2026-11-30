@@ -9,6 +9,30 @@ them. This keeps each feature easy to find and keeps the wiring in one place.
 
 ## How It Works
 
+The diagram shows how one command flows through the roles. A controller
+handles the editor UI, a service decides what to do, and a repository talks to
+the platform, editor storage, or the file system.
+
+```mermaid
+flowchart TB
+  extension["src/extension.ts<br/>activate"] --> lifecycle["src/lifecycle/<br/>reinstall cleanup"]
+  extension --> root["src/commands/registerCommands.ts<br/>composition root"]
+  root --> views["Tree views and webviews"]
+  root --> controllers
+  subgraph feature["Each feature under src/features/"]
+    controllers["Controllers<br/>commands, dialogs, views"] --> services["Services<br/>behavior and synchronization"]
+    services --> repositories["Repositories"]
+    models["Models<br/>contracts and persisted data"]
+  end
+  repositories --> http["src/infrastructure/<br/>HTTP client and request scheduler"]
+  http --> platform[("OpenCS platform API")]
+  repositories --> storage[("Editor storage<br/>secret storage, global state")]
+  repositories --> files[("Assignment folder")]
+```
+
+[Data Storage](../reference/data-storage.md) lists what each storage location
+holds.
+
 ### Where the code is
 
 | Location | Responsibility |

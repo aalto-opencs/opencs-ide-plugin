@@ -55,7 +55,8 @@ roles inside each feature.
 ## Security and data boundaries
 
 The extension handles student source code and a platform session. Therefore,
-it follows these rules:
+it follows these rules. [Data Storage](docs/reference/data-storage.md) lists
+everything it stores.
 
 - Store sessions only in the editor's `SecretStorage`.
 - Send the session token as the raw `Authorization` header value.

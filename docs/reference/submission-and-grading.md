@@ -44,6 +44,27 @@ presents the platform's result.
    pass, it also refreshes the assignment points for the selected course
    instance.
 
+```mermaid
+sequenceDiagram
+  actor Student
+  participant Ext as Extension
+  participant Platform as OpenCS platform
+  Student->>Ext: Submit Current Exercise
+  Ext->>Platform: Check course instance and content hash
+  Ext->>Ext: Prepare files and run syntax check
+  Ext-->>Student: Confirmation dialog with the file list
+  Student->>Ext: Submit
+  Ext->>Ext: Record submit entry in the activity log
+  Ext->>Platform: POST /submissions
+  Platform-->>Ext: Submission UUID
+  Ext->>Platform: Send activity log (separately, background)
+  loop Until a terminal result
+    Ext->>Platform: Read grading status
+    Platform-->>Ext: Pending, passed, failed, or grader error
+  end
+  Ext-->>Student: Result in the Submissions view
+```
+
 ## Rules
 
 ### Before upload

@@ -42,6 +42,28 @@ root, and sign out.
 8. The extension then synchronizes the selected course and the submission
    history, and sends queued activity logs.
 
+The sequence below shows the same steps. The browser only carries the
+one-time code, never the session token.
+
+```mermaid
+sequenceDiagram
+  actor Student
+  participant Ext as Extension
+  participant Browser
+  participant Platform as OpenCS platform
+  Student->>Ext: Sign In with Browser
+  Ext->>Ext: Create PKCE verifier, challenge, and state
+  Ext->>Browser: Open /en/auth/ide?state&code_challenge&callback_uri
+  Browser->>Platform: Student signs in
+  Platform->>Browser: Redirect to callback URI with code and state
+  Browser->>Ext: /auth/callback?code&state
+  Ext->>Ext: Check that state matches the pending attempt
+  Ext->>Platform: POST /auth/ide/exchange (code, verifier)
+  Platform-->>Ext: Token, student identifier, email
+  Ext->>Ext: Save session in secret storage
+  Ext-->>Student: Signed in as (email)
+```
+
 ### Account actions
 
 1. A signed-in student opens **Account** from the Course Selection view.
