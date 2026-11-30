@@ -56,9 +56,13 @@ const pages = tracked.filter((file) => file.endsWith('.md') && existsSync(file))
 const errors = [];
 const warnings = [];
 
+// Blanks out code and HTML comments but keeps line breaks, so line numbers
+// still match the source. An unclosed comment runs to the end of the page.
 function stripCode(markdown) {
+  const blank = (text) => text.replace(/[^\n]/g, ' ');
   return markdown
-    .replace(/^(```|~~~)[\s\S]*?^\1/gm, (block) => block.replace(/[^\n]/g, ' '))
+    .replace(/^(```|~~~)[\s\S]*?^\1/gm, blank)
+    .replace(/<!--[\s\S]*?(?:-->|$(?![\s\S]))/g, blank)
     .replace(/`[^`\n]*`/g, (span) => ' '.repeat(span.length));
 }
 
@@ -153,7 +157,6 @@ for (const page of pages) {
       return;
     }
     const plain = prose[index]
-      .replace(/<!--.*?-->/g, '')
       .replace(/\*\*[^*]+\*\*/g, '')
       .replace(/\]\([^)]*\)/g, ']')
       .replace(/https?:\/\/\S+/g, '');
