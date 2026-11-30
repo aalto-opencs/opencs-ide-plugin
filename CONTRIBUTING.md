@@ -2,7 +2,8 @@
 
 Please use a pull request, describe the purpose of the change, and include
 relevant validation. Follow the development instructions in
-[docs/contributing/development.md](docs/contributing/development.md).
+[docs/contributing/development.md](docs/contributing/development.md) and the
+testing guide in [docs/contributing/testing.md](docs/contributing/testing.md).
 
 ## Documentation
 

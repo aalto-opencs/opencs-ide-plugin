@@ -28,30 +28,26 @@ Then open this folder in VS Code and start the
 **Run Extension (Fresh Production Profile)** launch configuration. This opens
 a new editor window with the extension connected to production.
 [Development](docs/contributing/development.md) explains the other launch
-configurations, the local platform, the tests, and release packaging.
+configurations and release packaging, while
+[Testing](docs/contributing/testing.md) explains the tests.
 
 ## Documentation
 
 | Page | Use it to |
 | --- | --- |
 | [Documentation index](docs/index.md) | Find any page by task |
-| [Development](docs/contributing/development.md) | Build, run, and test the extension |
+| [Development](docs/contributing/development.md) | Build and run the extension |
+| [Testing](docs/contributing/testing.md) | Run the tests and read their results |
 | [Feature reference](docs/reference/index.md) | Check exactly how a feature behaves |
 | [Architecture decisions](docs/index.md#architecture-decisions) | Understand why a design decision was made |
 | [Changelog](CHANGELOG.md) | See what changed in each release |
 
 ## Code layout
 
-The source code is organized by feature under `src/features/`. Each feature
-uses the same four roles:
-
-- Controllers own the editor UI and interactions.
-- Services coordinate behavior.
-- Repositories own platform API, persistence, and file system access.
-- Models define contracts and persisted data.
-
-`src/commands/registerCommands.ts` is the only place that connects these
-parts. Tests are in `src/test/`.
+The source code is organized by feature under `src/features/`, and
+`src/commands/registerCommands.ts` connects the features.
+[Architecture](docs/explanation/architecture.md) explains the layout and the
+roles inside each feature.
 
 ## Security and data boundaries
 

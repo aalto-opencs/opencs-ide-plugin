@@ -1,7 +1,7 @@
 # Development
 
 This page explains how to set up the project, run the extension in an editor,
-point it at a local platform, and run the tests.
+point it at another platform, and build a release package.
 
 ## Set up
 
@@ -74,61 +74,11 @@ For example, these settings connect to the local platform:
 
 ## Tests
 
-The project has four kinds of tests. They differ in speed and in what they
-need:
-
-| Command | What it runs | When to run it |
-| --- | --- | --- |
-| `npm run test:sandbox` | Node-only tests (`*.node.test.ts`) | While you work, for fast feedback |
-| `npm test` | The full Extension Host suite | Before a pull request |
-| `npm run test:ui` | ExTester UI tests in a real VS Code window | When you change the UI |
-| `./scripts/run-integration-tests.sh` | Tests against a real local platform | When you change platform communication |
-
-`npm test` and the UI tests use the VS Code version in `package.json` under
-`config.vscodeTestVersion`.
-
-### UI tests
-
-The UI tests install a test build into a fresh editor profile under the system
-temp directory. Therefore, they never change your own editor. Only the failure
-screenshots of the latest run are kept.
-
-The student workflow test covers sign-in, the assignment root, course
-selection, download, submission, and grading. It runs against a fake platform
-on local port 47123, and `OPENCS_UI_TEST_PLATFORM_PORT` changes the port.
-Sign-in uses the real browser flow with a stand-in browser, so no real browser
-opens.
-
-CI runs the UI tests on Linux as an advisory job. This means a failure shows
-red but does not block merging. [ADR 0006](../adr/0006-run-extester-ui-tests-as-an-advisory-linux-ci-job.md)
-explains why.
-
-### Integration tests
-
-The integration tests run against a real local platform, so they need more
-setup than the other tests:
-
-1. Start the local platform. It needs Docker and a checkout of the IntroCS
-   repository. If the checkout is not at the default location, set
-   `AALTO_OPENCS_INTROCS_DIR`.
-
-   ```bash
-   ./scripts/start-local-platform.sh --with-test-course
-   ```
-
-   `--with-test-course` adds the course that the integration tests use. Run
-   `./scripts/start-local-platform.sh --help` for all options.
-2. Copy `.env.test.example` to `.env.test.local` and fill in the test student
-   credentials. Git ignores `.env.test.local`.
-3. Run the tests:
-
-   ```bash
-   ./scripts/run-integration-tests.sh
-   ```
-
-4. Check the passing and pending counts. Missing configuration makes test cases
-   skip instead of fail, so a green run with many pending tests is not a real
-   pass.
+The project has four kinds of tests: Node-only tests, Extension Host tests, UI
+tests, and integration tests. [Testing](./testing.md) explains when to run
+each kind and how to tell a real pass from a skipped run. The integration
+tests also need a local platform, which
+[Local Platform](./local-platform.md) explains how to start.
 
 ## Release package
 

@@ -9,7 +9,10 @@ on the OpenCS website instead.
 
 | I want to… | Read |
 | --- | --- |
-| Build, run, or test the extension | [Development](./contributing/development.md) |
+| Build and run the extension | [Development](./contributing/development.md) |
+| Run the tests | [Testing](./contributing/testing.md) |
+| Start a local platform | [Local Platform](./contributing/local-platform.md) |
+| Understand how the code is organized | [Architecture](./explanation/architecture.md) |
 | Know exactly how a feature behaves | [Feature reference](./reference/index.md) |
 | Look up a command, view, or setting | [Commands, views, and settings](./reference/commands-settings-views.md) |
 | Understand how views stay up to date without too many requests | [Snapshot synchronization](./explanation/synchronization-and-request-budget.md) |
