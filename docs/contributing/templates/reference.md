@@ -1,7 +1,7 @@
 # <Feature Name>
 
 <!--
-Reference page: exact behaviour of one feature. Aim for under 200 lines.
+Reference page: exact behavior of one feature. Aim for under 200 lines.
 Delete these comments and any section that does not apply.
 -->
 
@@ -38,9 +38,13 @@ workspace, missing assignment root, web editor, malformed responses.
 
 <!-- Non-goals: what this feature deliberately does not do. -->
 
+## Related
+
+<!-- Other reference pages, explanation pages, and ADRs, each with one line on how they relate. -->
+
 ## Open Questions
 
-<!-- Known gaps in behaviour or test coverage. Remove if none. -->
+<!-- Known gaps in behavior or test coverage. Remove if none. -->
 
 ## Code
 

@@ -12,7 +12,7 @@ has one purpose, and the purpose decides its folder:
 
 | Page | Folder | Template |
 | --- | --- | --- |
-| Exact behavior of one feature | `docs/features/` | [reference](docs/contributing/templates/reference.md) |
+| Exact behavior of one feature | `docs/reference/` | [reference](docs/contributing/templates/reference.md) |
 | Why something works the way it does | `docs/explanation/` (create it with the first page) | [explanation](docs/contributing/templates/explanation.md) |
 | A design decision | `docs/adr/` | [ADR](docs/contributing/templates/adr.md) |
 | Building, running, or testing | `docs/contributing/` | — |

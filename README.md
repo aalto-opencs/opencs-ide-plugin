@@ -36,7 +36,7 @@ configurations, the local platform, the tests, and release packaging.
 | --- | --- |
 | [Documentation index](docs/index.md) | Find any page by task |
 | [Development](docs/contributing/development.md) | Build, run, and test the extension |
-| [Feature reference](docs/features/README.md) | Check exactly how a feature behaves |
+| [Feature reference](docs/reference/index.md) | Check exactly how a feature behaves |
 | [Architecture decisions](docs/index.md#architecture-decisions) | Understand why a design decision was made |
 | [Changelog](CHANGELOG.md) | See what changed in each release |
 

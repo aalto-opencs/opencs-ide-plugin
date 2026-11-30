@@ -36,6 +36,7 @@ const avoidedTerms = [
   [/\bcourse versions?\b/, 'course instance'],
   [/\baction logs?\b/, 'activity log'],
   [/\b(?:download|local) metadata\b/, 'assignment metadata'],
+  [/\bbehaviours?\b/, 'behavior'],
 ];
 
 // Student-facing or historical pages keep their own wording.

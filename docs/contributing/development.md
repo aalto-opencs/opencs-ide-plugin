@@ -45,7 +45,7 @@ configuration keeps your own layout and settings between runs.
 
 Development builds also add the **Aalto OpenCS Test Tools** status bar item.
 It allows you to change completion and course end dates locally, as described
-in [Development Tools](../features/development-tools.md).
+in [Development Tools](../reference/development-tools.md).
 
 ## Settings
 

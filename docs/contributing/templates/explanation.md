@@ -20,4 +20,4 @@ Delete these comments.
 
 ## Related
 
-<!-- Reference pages for exact behaviour, and the relevant ADRs. -->
+<!-- Reference pages for exact behavior, and the relevant ADRs. -->

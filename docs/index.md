@@ -10,8 +10,9 @@ on the OpenCS website instead.
 | I want to… | Read |
 | --- | --- |
 | Build, run, or test the extension | [Development](./contributing/development.md) |
-| Know exactly how a feature behaves | [Feature reference](./features/README.md) |
+| Know exactly how a feature behaves | [Feature reference](./reference/index.md) |
 | Look up a command, view, or setting | [Commands, views, and settings](./reference/commands-settings-views.md) |
+| Understand how views stay up to date without too many requests | [Snapshot synchronization](./explanation/synchronization-and-request-budget.md) |
 | Understand why a design decision was made | [Architecture decisions](#architecture-decisions) |
 | See what changed in each release | [`CHANGELOG.md`](../CHANGELOG.md) |
 | Contribute code or documentation | [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
