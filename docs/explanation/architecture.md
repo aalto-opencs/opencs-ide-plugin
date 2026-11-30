@@ -18,6 +18,7 @@ them. This keeps each feature easy to find and keeps the wiring in one place.
 | `src/config/` | Reads the API and website URLs and other extension configuration. |
 | `src/infrastructure/` | The shared HTTP client, request scheduling, API errors, and the extension URI router. |
 | `src/views/registerViews.ts` | Registers the tree views and coordinates them. |
+| `src/types/` | Type declarations for dependencies that ship without them. |
 | `src/lifecycle/` | Initializes extension storage and cleans it up safely. |
 | `src/features/auth/` | Browser sign-in with PKCE, the stored session, and the authentication UI. |
 | `src/features/courses/` | Enrolments, course instance selection, the course cache, and the Course Parts tree. |

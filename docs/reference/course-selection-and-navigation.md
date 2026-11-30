@@ -53,7 +53,14 @@ tabs stay open.
   extension saves the local selection.
 - Cancelling either picker or an end-date confirmation leaves the existing
   selection unchanged.
-- Selecting another course clears the remembered current assignment.
+- Every successful selection clears the remembered current assignment, even
+  when the student selects the same course instance again.
+- When the enrolments are not fresh and the platform cannot be reached, the
+  course picker uses the cached enrolments. Choosing a course from that list
+  then shows **Connect to the platform before changing the course version.** and
+  saves nothing.
+- The course-instance picker lists every course instance of the chosen course,
+  sorted by name, and marks the platform's active one as "Active version".
 - A saved selection belongs to one student and must contain a valid positive
   course-instance identifier. The extension ignores invalid saved selections.
 
@@ -64,7 +71,8 @@ tabs stay open.
 | The selected course instance has ended or ends within 14 days | Selection requires an explicit **Continue** confirmation. |
 | The course instance enters the 14-day window | One non-modal reminder, shown at most once |
 | The course instance enters the 7-day window | One non-modal reminder, shown at most once |
-| Before submission, the selection was verified less than 24 hours ago and its known end time is in the future | The selection is reused. |
+| Before submission, no course instance is selected | The check passes. |
+| Before submission, the selection was verified less than 24 hours ago and its end time is in the future or unknown | The selection is reused. |
 | Before submission, in any other case | The extension reloads enrolments and requires the selected course instance to still exist and to still be the platform's active course instance. |
 
 ### Course Parts
@@ -113,9 +121,10 @@ The course-specific rules are:
 
 ## Failures and Edge Cases
 
-- A signed-out student is asked to sign in, and the extension makes no course
-  request.
-- No enrolments shows **No course enrolments were found for your account.**
+- A signed-out student who runs **Select Course** sees the error "Sign in
+  before selecting a course.", and the extension makes no course request.
+- No enrolments shows **No course enrolments were found for your account.** in
+  the course picker, and "No course enrolments found." in Course Parts.
 - A course with no IDE-available assignments shows **No assignments in this
   course are available in the IDE yet.**
 - When a refresh fails, Course Parts uses only structurally valid cached data

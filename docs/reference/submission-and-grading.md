@@ -27,7 +27,9 @@ presents the platform's result.
    local syntax check (Python, or Dart and Flutter).
 4. The student reviews the file list and explicitly confirms the submission.
 5. The extension records a compact `submit` diff in the activity log. It then
-   uploads only the files, the course-instance ID, and the assignment ID.
+   sends a multipart `POST /submissions` request with only three fields:
+   `exerciseUuid` (the assignment ID), `courseSlug`, and `data` (the files as
+   JSON).
 6. After the platform returns a valid submission UUID, the extension freezes
    the activity log and sends it separately as `ide-action-log`. Activity-log
    delivery never affects grading; see
@@ -38,15 +40,18 @@ presents the platform's result.
    cancellation, or repeated transient failure. The schedule and its retries
    are described in
    [Snapshot Synchronization and Request Budget](../explanation/synchronization-and-request-budget.md).
-8. The final state refreshes the Submissions view and, after a pass, the
-   assignment points for the selected course instance.
+8. The final state refreshes the Submissions view and focuses it. After a
+   pass, it also refreshes the assignment points for the selected course
+   instance.
 
 ## Rules
 
 ### Before upload
 
-- Submission requires a signed-in student, a selected course instance, a
-  current assignment, an assignment root, and matching assignment metadata.
+- Submission requires a signed-in student, a current assignment, an
+  assignment root, and matching assignment metadata.
+- When a course instance is selected, the extension shows the course-instance
+  end warning before it starts the submission.
 - The extension checks that the selected course instance is still active on
   the platform when its cached validation is stale or its known end time has
   passed.
@@ -71,11 +76,11 @@ presents the platform's result.
   platform returns a valid submission identifier.
 - The extension keeps pending, passed, failed, and grader-error results in the
   local submission history and shows them in the Submissions view.
-- A passed result notifies the student and refreshes the assignment points for
-  the selected course instance. It does not refresh course structure or
-  enrolments.
-- A failed result reports the test summary and makes detailed failures
-  available from the submission history.
+- A passed result refreshes the assignment points for the selected course
+  instance. It does not show a notification, and it does not refresh course
+  structure or enrolments.
+- A failed result shows its test summary and detailed failures in the
+  Submissions view. It does not show a notification.
 - When a processed result includes structured test results, the view shows
   individual failed-test details. It does not repeat the aggregate runner
   output as a separate grader error.
@@ -90,9 +95,13 @@ presents the platform's result.
 - Missing setup, mismatched assignment metadata, invalid files, failed course
   validation, or an unavailable required content-hash check stops the flow
   before upload.
+- A signed-out student who chooses a submit action sees no message, because
+  the course validation stops the flow silently before the sign-in check.
 - Closing a warning or the confirmation cancels without submitting.
 - Upload errors show the platform or transport message. The extension keeps
-  the active activity log for a later submission attempt.
+  the active activity log for a later submission attempt. Since the `submit`
+  entry is recorded before the upload, that log also keeps the entry of the
+  failed attempt.
 - If the session expires at any point, the submit command shows no error of
   its own. The single sign-in-expired message described in
   [Authentication](./authentication.md#expired-session) replaces it.

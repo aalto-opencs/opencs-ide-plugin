@@ -20,7 +20,10 @@ solution.
 
 The student needs to be signed in to the desktop editor and to have downloaded
 the assignment. The check uses the computer's Python command, or the `dart` or
-`flutter` command on `PATH`.
+`flutter` command. When `dart` or `flutter` is not found on `PATH`, the
+extension tries again through the student's shell started with `-ilc`, so the
+shell's startup files can add the command to `PATH`. On Windows, it tries
+again through PowerShell.
 
 ## Main Flow
 
@@ -87,8 +90,13 @@ assignment folder.
   older downloads use the normal discovery policy.
 - Selected files in other languages stay part of the submission, but the
   syntax check ignores them.
-- Syntax checking uses the prepared submission contents. It does not upload
-  source, contact the platform, create a submission, or run grader tests.
+- The Python check parses the prepared submission contents. The Dart analyzer
+  instead runs on the selected files in the assignment folder, and it reads
+  `pubspec.yaml` from the folder when the selection does not include it.
+- The Dart analyzer reports more than syntax errors, for example type errors
+  and lint findings.
+- Syntax checking does not upload source, contact the platform, create a
+  submission, or run grader tests. Neither check has a time limit.
 
 ### Python command and temporary files
 
@@ -122,7 +130,9 @@ When the check finds problems:
 - Each problem includes a file, line, column, and message from the Python
   parser or the Dart analyzer.
 - Python problems have error severity. Dart and Flutter problems keep the
-  analyzer's error, warning, or info severity.
+  analyzer's error, warning, or info severity. However, the extension reads
+  analyzer problems only when the analyzer exits with a non-zero code. When it
+  exits with 0, the check passes and any remaining problems are not shown.
 - The extension attributes problems to **Aalto OpenCS Syntax Check**.
 - A manual check opens the first problem and reveals the Problems view
   immediately. The summary notification does not block that navigation.
@@ -141,7 +151,7 @@ not check the files, so it reports no result instead of reporting problems.
 | Dirty assignment documents cannot be saved | The manual check stops and asks the student to save them. |
 | No files in the assignment's language are selected | The check is unavailable, not successful. |
 | Python is not found | The check is unavailable, not failed. A manual check shows the not-found warning with **Install Python** and **Select Python Command**; the submission pre-check explains it in the **Submit Without Checking** warning. |
-| `dart` or `flutter` is not found on `PATH` | The check is unavailable and says which command was missing. |
+| `dart` or `flutter` is not found on `PATH` or through the student's shell | The check is unavailable and says which command was missing. |
 | Python or the analyzer does not return a readable result | The check is unavailable, not failed. |
 | Unavailable result in a manual check | Shows guidance and makes no submission. |
 | Unavailable result during submission | Requires the explicit **Submit Without Checking** choice. Dismissing the warning cancels. |

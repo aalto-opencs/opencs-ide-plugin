@@ -79,12 +79,14 @@ Host, the **Aalto OpenCS Test Tools** status bar item can:
 - Completion overrides affect only the Course Parts display. They do not
   create platform submissions, points, or persisted grading results.
 - Changing the end date of a course instance edits only the cached local
-  selection metadata, for warning tests.
+  selection metadata, for warning tests. It also resets the record of which
+  end-date reminders were shown, so each reminder can appear again.
 - **Reset All Extension Test Data** clears sessions, assignment roots, course
   selections and caches, current assignments, submission history, queued
   activity log entries, and completion overrides.
 - **Reset All Extension Test Data** keeps downloaded assignment files and
-  platform data.
+  platform data. It also keeps the saved Python command and the Assignment
+  Handout view preference.
 - Simulated state must never be uploaded or presented as a real platform
   result.
 

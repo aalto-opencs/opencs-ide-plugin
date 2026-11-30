@@ -25,6 +25,8 @@ unavailability apart from a failure in one specific API request.
 
 - The status request uses a public API client and never includes the
   student's session token.
+- The status request times out after 10 seconds. It shares the request
+  scheduler with the other API requests, so busy foreground work can delay it.
 - The availability check does not read particular response fields. However,
   the shared API client must still be able to read the successful response as
   JSON.

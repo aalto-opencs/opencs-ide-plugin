@@ -33,9 +33,12 @@ result is advisory terminal output, and platform grading stays authoritative.
 
 | Starter archive shape | Stored runner | Command |
 | --- | --- | --- |
-| Root-level `main_test.dart` with no package test layout | `dart-main-test` | `dart run main_test.dart` |
-| Dart files beneath `test/` and a Dart `test` dependency | `dart-test` | `dart test` |
-| Dart files beneath `test/` and Flutter dependency markers | `flutter-test` | `flutter test` |
+| Root-level `main_test.dart`, no Dart files beneath `test/`, and neither a Flutter nor a Dart `test` dependency | `dart-main-test` | `dart run main_test.dart` |
+| Dart files beneath `test/` and a Dart `test` dependency, without Flutter dependency markers | `dart-test` | `dart test` |
+| Dart files beneath `test/` and Flutter dependency markers, without a Dart `test` dependency | `flutter-test` | `flutter test` |
+
+A `pubspec.yaml` with both Flutter markers and a Dart `test` dependency gets
+no runner.
 
 Detection uses the original downloaded archive, not the editable assignment
 folder. Unsupported courses, missing or ambiguous layouts, and legacy
@@ -44,7 +47,7 @@ extension never accepts an arbitrary command from assignment metadata.
 
 ### Availability
 
-- Public tests are supported, initially, only for `cross-platform-development`.
+- Public tests are supported only for `cross-platform-development`.
 - The editor-title **Run Public Tests** button appears whenever the current
   assignment is downloaded. It is enabled only in a desktop editor, in a
   trusted workspace, when the download has a stored runner. The Exercise view

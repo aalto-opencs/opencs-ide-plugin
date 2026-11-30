@@ -31,8 +31,10 @@ Nothing. There is no activity-history viewer and no delivery-failure warning.
    files. It then sends the normal submission request without activity data.
 4. Once the platform returns a valid submission UUID, the extension freezes the
    active log as an immutable completed batch associated with that UUID. It
-   sends the batch to `/api/event-logs` immediately and starts the next active
-   log with the submitted files as its `load` entry. Submission and grading
+   starts a delivery of the student's pending batches to `/api/event-logs`,
+   oldest first and at background priority, so the new batch waits behind any
+   older pending batches. It also starts the next active log with the
+   submitted files as its `load` entry. Submission and grading
    stay successful even if the activity-log request fails.
 
 ## Rules
@@ -108,13 +110,13 @@ this:
 
 | Failure | Behavior |
 | --- | --- |
-| Network failure, timeout, HTTP 408, HTTP 429, HTTP 5xx | Retryable. The current flush stops, so later batches keep their order, and the extension retries silently with the delays above. |
-| HTTP 401 | Delivery pauses until the student signs in again. |
+| Network failure, timeout, any other error that is not an HTTP response, HTTP 408, HTTP 429, HTTP 5xx | Retryable. The current flush stops, so later batches keep their order, and the extension retries silently with the delays above. |
+| HTTP 401 | Delivery pauses. It resumes at the next delivery, which starts at startup, after sign-in, or after a submission. |
 | Other HTTP errors, for example 400, 403, 404, 409, or 413 for malformed, forbidden, missing, conflicting, or oversized batches | Permanent. The extension discards the batch. |
 
-Completed batches are immutable. A legacy or otherwise invalid completed batch
-whose serialized request exceeds 256 KiB is discarded instead of rewritten or
-sent.
+Completed batches are immutable. A stored batch with an invalid structure is
+ignored when the extension reads it, whatever its size. A valid batch whose
+serialized request exceeds 256 KiB is discarded instead of rewritten or sent.
 
 ### Storage
 

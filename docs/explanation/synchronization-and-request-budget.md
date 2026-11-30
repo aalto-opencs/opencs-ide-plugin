@@ -44,8 +44,9 @@ view shows a refreshing message, for example **Refreshing course data...** or
 ### Offline and cached state
 
 When revalidation fails with cached data available, the view keeps the cached
-data, shows the **Cached** state, and names the reason in its message. The
-message ends with **Showing cached data.**
+data and names the reason in its message. The message ends with **Showing
+cached data.** Course Parts also labels itself **Cached**, while the
+Submissions view does not.
 
 | Failure | Message |
 | --- | --- |
@@ -54,8 +55,10 @@ message ends with **Showing cached data.**
 | The platform returned an HTTP 5xx error | **The Aalto OpenCS platform has a server problem.** |
 | Any other failure | **Could not refresh data from the Aalto OpenCS platform.** |
 
-When neither live data nor valid cached data is available, the view shows an
-error row with a retry command.
+When neither live data nor valid cached data is available, Course Parts shows
+"Course data is unavailable. Refresh to retry." with a **Retry** row. The
+Submissions view instead shows a **No submissions for this exercise** row
+together with the failure message.
 
 An expired session is not an offline state. It stops synchronization and shows the
 expired-session message with a **Sign In** action, as described in
@@ -92,7 +95,8 @@ status immediately, then waits between requests as follows.
 
 Polling stops at a terminal result or when the student cancels.
 
-Transient failures, meaning transport failures and HTTP 5xx responses, retry
+Transient failures, meaning HTTP 5xx responses and every error that is not an
+HTTP response except an invalid status response, retry
 after 10, 20, and 30 seconds. A fourth consecutive transient failure stops
 polling and keeps the submission Pending, so a later history synchronization
 can recover its result. Authentication failures, permanent failures, and
@@ -135,7 +139,10 @@ boundaries. It also allows a future extension-specific aggregate endpoint to
 replace several repository reads without changing the code that consumes the
 snapshots.
 
-The polling policy is the only place that retries ordinary failures. The retry
+Among platform reads, the polling policy is the only place that retries
+ordinary failures. Activity-log delivery is a write, and it has its own retry
+schedule, described in
+[Assignment Activity History](../reference/assignment-activity-history.md). The retry
 limit lets polling survive short outages without retrying forever. Since the
 platform keeps the authoritative Pending state, the next history
 synchronization recovers the result.

@@ -25,7 +25,8 @@ authoritative.
 
 1. The Submissions view immediately renders the validated local snapshot for
    the current student, course instance, and assignment.
-2. At startup or after the student selects an assignment, the
+2. At startup, after sign-in, after the student selects an assignment, and
+   after an assignment link opens, the
    submission-history coordinator synchronizes only that assignment, and only
    when its snapshot is stale.
 3. One history response updates every returned submission status, including
@@ -41,8 +42,9 @@ authoritative.
   submission identifier.
 - Synchronization covers only the current assignment in the selected course
   instance. The visible view shows only the remembered current assignment.
-- Refreshing history for one selected course never erases cached history for
-  other students or course instances.
+- Refreshing history for one selected course does not replace cached history
+  for other students or course instances. However, the shared 50-entry limit
+  below can remove their oldest entries.
 
 ### Synchronization
 
@@ -92,8 +94,8 @@ The shared freshness and request-budget rules are described in
   Showing cached data.**
 - An expired session instead starts the sign-in-again flow described in
   [Authentication](./authentication.md#expired-session).
-- If no cached rows exist, the view stays empty until a later successful
-  refresh.
+- If no cached rows exist, the view shows a **No submissions for this exercise**
+  row together with the failure message, until a later successful refresh.
 - The extension rejects invalid platform history or status data instead of
   persisting it.
 - A failed test with no returned details stays visible and explains that no

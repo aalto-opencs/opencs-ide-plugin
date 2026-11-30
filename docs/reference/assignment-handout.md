@@ -58,7 +58,9 @@ letting handout content run scripts.
 ### View state
 
 - The extension stores the enabled-view preference globally, so the student is
-  not asked to choose a location on every use.
+  not asked to choose a location on every use. The preference is set whenever
+  the view opens, including when the student opens it without the first-use
+  placement.
 - When the assignment state changes during an asynchronous refresh, an older
   read does not replace the newer view content.
 - Closing or disposing the view stops its filesystem watcher.

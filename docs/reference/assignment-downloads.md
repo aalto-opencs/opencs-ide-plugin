@@ -24,8 +24,13 @@ fails.
 ### First download
 
 1. The student selects an assignment and chooses **Download Assignment**.
-2. The extension checks whether the assignment is already complete. If it is,
-   the student must choose **Download Anyway** to continue.
+   The extension makes it the current assignment and shows the course-instance
+   end warning when it applies; see
+   [Course Selection and Assignment Navigation](./course-selection-and-navigation.md#course-instance-end-dates).
+2. The extension checks whether the student has already passed the
+   assignment. If so, the student must choose **Download Anyway** to continue.
+   If this check fails, the extension continues as if the assignment had not
+   been passed.
 3. The extension resolves the student's assignment root. If none is set yet,
    it opens the folder picker and continues once the student chooses a folder.
 4. The extension reads the assignment content hash, the starter metadata, and
@@ -33,7 +38,8 @@ fails.
 5. The extension validates and extracts the archive into a temporary folder,
    generates the local handout and the assignment metadata, and installs the
    completed folder atomically.
-6. The assignment becomes current and the UI refreshes local state.
+6. The extension saves the current assignment again, starts the activity log
+   for the new download, and refreshes the local UI state.
    Downloading does not synchronize course or submission snapshots.
 7. The extension keeps the Aalto OpenCS IDE sidebar visible, opens the
    preferred starter file in the editor, and selects that file in the Exercise
@@ -63,8 +69,10 @@ fails.
 - The assignment root belongs to one student; see
   [Initial Setup and Assignment Root](./initial-setup.md).
 - Beneath the assignment root, the hierarchy is student email, course name,
-  course-instance label, and assignment name. The extension sanitizes unsafe
-  filename characters.
+  course-instance label, and assignment name. The extension normalizes each
+  folder name to NFKC, lowercases it, replaces unsafe characters with `-`, and
+  shortens it to 80 characters. A Windows reserved name such as `con` gets an
+  `assignment-` prefix.
 - A recognized download contains the starter files, `assignment-handout.md`,
   and `.aalto-opencs-assignment.json`.
 - A first download never overwrites an existing assignment folder.
@@ -79,7 +87,7 @@ fails.
 
 - Archive paths must be safe relative paths. The extension rejects absolute
   paths, traversal, unsupported path segments, case-insensitive duplicates,
-  and conflicts with generated files.
+  symbolic links, and conflicts with generated files.
 - The archive cannot provide `.aalto-opencs-assignment.json` or
   `assignment-handout.md`, because the extension owns both files.
 
@@ -127,9 +135,12 @@ during the download, the extension does not install the assignment; see
 
 ### Opening the preferred file
 
-- The extension chooses the preferred file by conventional entry names and
-  shallow source paths. The handout is the fallback when no supported source
-  file exists.
+- The extension chooses the preferred file by name, in this order:
+  `index.html`, then `main.*`, `index.*`, and `app.*`. Among files of the same
+  rank, the file with the shallowest path wins. The handout is the fallback
+  when no supported source file exists.
+- When the starter has no handout, the generated handout contains only the
+  assignment name and "No assignment handout was provided."
 - Opening a downloaded assignment never closes editor tabs or discards unsaved
   work from another assignment.
 
@@ -143,9 +154,15 @@ during the download, the extension does not install the assignment; see
 
 ## Failures and Edge Cases
 
-- Missing sign-in or a missing assignment stops the flow with guidance. A
-  missing assignment root opens the folder picker, and cancelling the picker
-  stops the flow.
+- Missing sign-in or a missing assignment stops the flow with guidance. During
+  a first download, a missing assignment root opens the folder picker, and
+  cancelling the picker stops the flow. During a redownload, a missing
+  assignment root shows "This assignment has not been downloaded with the
+  extension."
+- The extension prepares a download in a hidden sibling folder named
+  `.<name>.download-<uuid>`, and a redownload keeps the old copy in
+  `.<name>.replace-<uuid>` until the new copy is installed. If the editor stops
+  during this step, such a folder can stay behind.
 - If an assignment folder already exists during a first download, the extension
   leaves it unchanged and the student can open it with **Open Current
   Exercise**.

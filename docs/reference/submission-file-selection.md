@@ -52,20 +52,29 @@ before the extension creates any request.
 
 ### Discovery without an allowlist
 
-- The extension recursively selects safe UTF-8 text files.
-- It excludes the assignment metadata, the generated handout, hidden
-  directories, dependency and build directories, and symbolic links.
+- The extension recursively collects every file in the assignment folder.
+  Every collected file must be a safe UTF-8 text file. One binary file, one
+  file with an unsafe name, or one symbolic link blocks the whole submission
+  instead of being skipped.
+- At the root of the assignment folder, it skips the assignment metadata, the
+  generated handout, and `.DS_Store`.
+- At any depth, it skips folders named `.git`, `.dart_tool`, `.vscode`,
+  `node_modules`, `dist`, `build`, `coverage`, and `test`. Other hidden
+  folders, such as `.idea`, are collected.
 
 ### All selections
 
-- The extension does not follow or submit symbolic links.
+- The extension does not follow or submit symbolic links. A symbolic link
+  blocks the submission.
 - The extension rejects absolute paths, traversal segments, empty segments,
   backslashes, unsupported characters, and extension-owned generated paths.
 - The extension rejects binary data and invalid UTF-8 instead of transforming
   it.
 - An empty selection cannot be submitted.
-- Syntax checking, the compact activity diff, the final confirmation, and the
-  upload all reuse the same prepared contents. The extension does not collect a
+- The Python syntax check, the compact activity diff, the final confirmation,
+  and the upload all reuse the same prepared contents. The Dart analyzer is
+  the exception, since it reads the selected files from the assignment folder;
+  see [Syntax Checking](./syntax-checking.md). The extension does not collect a
   different payload after confirmation.
 
 ## Failures and Edge Cases

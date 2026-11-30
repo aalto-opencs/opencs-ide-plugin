@@ -26,16 +26,21 @@ root, and sign out.
 
 1. The student chooses **Sign In with Browser** or **Sign In**.
 2. The extension creates a new PKCE verifier, challenge, and state value, then
-   opens the platform's IDE sign-in page in the browser.
+   opens the platform's IDE sign-in page, `/en/auth/ide`, in the browser. The
+   page URL carries the `state`, `code_challenge`, and `callback_uri`
+   parameters.
 3. The student authenticates with a sign-in method that the platform offers.
 4. The platform redirects a one-time authorization code and the original state
    value to the extension's callback URI.
 5. The extension accepts the callback only when it belongs to the active
    attempt and its state value matches.
-6. The extension exchanges the code and the PKCE verifier for a session that
-   contains a token, a numeric student identifier, and an email address.
+6. The extension sends the code and the PKCE verifier to
+   `POST /auth/ide/exchange`, which returns a session that contains a token, a
+   numeric student identifier, and an email address.
 7. The extension stores the session in the editor's secret storage, tells the
    student which email signed in, and refreshes its setup and working views.
+8. The extension then synchronizes the selected course and the submission
+   history, and sends queued activity logs.
 
 ### Account actions
 
@@ -86,7 +91,9 @@ root, and sign out.
   student identifier, and the email. The extension does not require the
   student's first or last name.
 - The extension saves a session only after a successful authorization-code
-  exchange.
+  exchange. However, it does not check the exchange response before it saves
+  it. If the response is incomplete, the extension shows "Signed in as
+  undefined.", and the next session read removes the invalid session.
 - The session survives ordinary editor restarts and extension updates.
   Therefore, a returning student with a valid stored session stays signed in.
 - The extension treats invalid JSON or a structurally invalid value in secret
@@ -152,7 +159,9 @@ working views can appear immediately.
 
 - Signing out is not a destructive cleanup. It does not delete downloaded
   student files, course selections, assignment root selections,
-  current-assignment state, or reusable caches.
+  current-assignment state, or the persisted caches. It only clears the
+  in-memory synchronization state for enrolments, course structure, and
+  submission history.
 - Signing out removes the session immediately.
 - The platform stays responsible for authenticating the student and for the
   single-use and expiry behavior of authorization codes.

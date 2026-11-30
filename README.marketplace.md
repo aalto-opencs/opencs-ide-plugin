@@ -33,8 +33,9 @@ on the OpenCS website.
 - **Read the handout** next to your code.
 - **Work on real files** — exercises are ordinary files in the folder you
   chose, so you can use any editor tools you like.
-- **Try your code before submitting** — in Dart and Flutter exercises, run the
-  exercise, check it for errors, and run the public tests that come with it.
+- **Try your code before submitting** — in Python exercises, run the exercise
+  and check it for syntax errors. In Dart and Flutter exercises, you can also
+  run the public tests that come with it.
 - **Submit with confidence** — you always see exactly which files will be
   uploaded before anything is sent.
 - **Understand your result** — follow grading as it happens, open failed tests
@@ -72,10 +73,13 @@ on the OpenCS website.
 ## Requirements
 
 - VS Code or VSCodium, version 1.125 or newer.
-- **To run, check, or test exercises:** these actions currently work only in
-  Dart and Flutter exercises and need [Flutter](https://docs.flutter.dev/get-started/install),
-  which includes Dart. Check that the `flutter` and `dart` commands work in a
-  terminal. You can edit and submit other exercises without it.
+- **To run or check Python exercises:** you need
+  [Python 3](https://www.python.org/downloads/). The extension finds it
+  automatically, and **Select Python Command** lets you choose another one.
+- **To run, check, or test Dart and Flutter exercises:** you need
+  [Flutter](https://docs.flutter.dev/get-started/install), which includes Dart.
+  Check that the `flutter` and `dart` commands work in a terminal.
+- You can edit and submit every exercise without Python or Flutter.
 
 ## Troubleshooting
 
@@ -93,10 +97,11 @@ you are enrolled and the course is currently running, then choose
 has made available in the editor are listed. Do the other exercises on the
 OpenCS website.
 
-**The run actions are missing or don't work.** They are available only in Dart
-and Flutter exercises, and only in a folder your editor trusts. If the terminal
-says that `flutter` or `dart` is not found, install Flutter and restart your
-editor.
+**The run actions are missing or don't work.** They are available only in
+Python, Dart, and Flutter exercises, and only in a folder your editor trusts.
+If the extension says that Python 3 was not found, install Python or choose
+**Select Python Command**. If the terminal says that `flutter` or `dart` is not
+found, install Flutter and restart your editor.
 
 **I want to start an exercise over.** In **Course Parts**, right-click the
 exercise you are working on and choose **Redownload Assignment**. This

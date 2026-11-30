@@ -30,8 +30,9 @@ local folder where the extension creates course and assignment folders.
 4. The extension stores the selected assignment root for that student,
    refreshes all UI state, and opens its view container.
 5. The Course Selection, Course Parts, Exercise, Assignment Handout, and
-   Submissions views appear. Course Selection then prompts for a course when
-   none is saved.
+   Submissions views appear. When no course is saved, Course Selection shows a
+   **Select Course** button. The extension does not open the course picker on
+   its own.
 
 ## Rules
 
@@ -65,8 +66,13 @@ local folder where the extension creates course and assignment folders.
 
 ## Failures and Edge Cases
 
-- A signed-out student cannot select an assignment root. The extension shows
-  "Sign in before selecting an assignment folder."
+- A signed-out student cannot select an assignment root. The extension first
+  shows the explanation dialog. After **Choose Assignment Folder**, it shows
+  "Sign in before selecting an assignment folder.", followed by the
+  "Assignment folder not selected" dialog, which offers **Select Folder** again.
+- A successful selection shows "Assignment download folder updated."
+- Downloading an assignment without an assignment root skips the explanation
+  dialog and opens the folder picker directly.
 - Cancelling or declining folder selection changes no state.
 - A stored path that was moved or deleted stays selected until the student
   chooses another assignment root. File operations then report their normal

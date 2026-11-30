@@ -41,8 +41,10 @@ warns the student instead of silently replacing local work.
 
 ## Rules
 
-- The authenticated assignment `HEAD` response must provide a quoted,
-  lowercase, 32-character hexadecimal ETag. The current assignment metadata
+- The authenticated assignment `HEAD` response must provide a strong, quoted,
+  lowercase, 32-character hexadecimal ETag, for example
+  `"0123456789abcdef0123456789abcdef"`. A weak ETag that starts with `W/`
+  fails. The current assignment metadata
   stores the validated content hash.
 - A changed content hash is only advisory before submission, because
   redownload would replace student work. Redownload therefore stays explicit.
@@ -70,8 +72,12 @@ unchanged.
 
 ## Failures and Edge Cases
 
-- An invalid or missing ETag fails the download as an invalid platform content
-  hash.
+- An invalid or missing ETag fails the download with the error "invalid
+  assignment version".
+- A download without a valid content hash in its assignment metadata, such as
+  a download made by an older extension version, does not count as a
+  download. Submitting it shows "Download this assignment with the extension
+  before submitting it."
 - A content-hash change during download stops before local installation and
   asks the student to retry.
 - When the platform is unavailable before submission, the extension stops the

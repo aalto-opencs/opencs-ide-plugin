@@ -76,7 +76,11 @@ point do not show it.
 The editor-title check does not require a stored runner. Therefore, if a
 Cross-Platform Development download has no stored runner but has a root-level
 `main.py`, **Run Assignment** is enabled, and choosing it shows "Redownload the
-assignment before running its Dart or Flutter code."
+assignment before running its Dart or Flutter code." Redownloading helps only
+when the new starter archive has a supported public-test runner. A starter
+archive with `main.py` and no runner is recorded as a Python assignment, but
+the Cross-Platform Development rule still applies first, so the run keeps
+failing.
 
 Both entry points run the remembered current assignment, so opening a
 different file or switching editor tabs does not change what runs.
@@ -111,8 +115,9 @@ Dart or Flutter command. The runner comes from
 | `flutter-test` | `pubspec.yaml` | `flutter run` |
 
 A download without a stored runner shows "Redownload the assignment before
-running its Dart or Flutter code." A missing required file shows an error and
-opens no terminal.
+running its Dart or Flutter code." A missing required file shows "The
+downloaded assignment does not contain the required Dart or Flutter
+entrypoint." and opens no terminal.
 
 ### Python command
 
@@ -129,7 +134,8 @@ looks for one. It checks the platform options in this order:
 | Windows | `py`, then `python` |
 
 Each check starts the command in the background with a short version script:
-no terminal, no shell, and no student code. The extension saves the first
+no terminal, no shell, and no student code. A check that takes longer than
+5 seconds counts as failed. The extension saves the first
 option that reports Python 3. A one-time notice then names it and points to
 **Aalto OpenCS IDE: Select Python Command**.
 
@@ -138,14 +144,16 @@ If no option reports Python 3, the extension saves nothing. The student sees
 opens the python.org downloads page, and **Select Python Command** opens the
 picker.
 
-**Select Python Command** lists the options that start Python 3, with their
+**Select Python Command** works only in the desktop editor. In a web editor,
+it shows "Choosing a Python command is available only in the desktop IDE." It
+lists the options that start Python 3, with their
 versions and paths, and marks the current command. It also offers
 **Enter a command…** for a custom command or path. The extension saves a
 choice only after it reports Python 3; otherwise the saved command stays
 unchanged.
 
 A Python run that ends with exit code 127, or 9009 on Windows, shows the same
-not-found warning. The extension can see the exit code only through shell
+not-found warning. Dart and Flutter runs do not show it. The extension can see the exit code only through shell
 integration.
 
 ### Outcomes
@@ -175,11 +183,11 @@ integration.
 
 Edge cases:
 
-- A downloaded assignment from an unsupported course still makes the
-  editor-title action visible but disabled, while the Exercise view hides the
-  run row.
-- An `introduction-to-programming` download without root-level `main.py` also
-  leaves the editor-title action visible but disabled.
+- A download that is neither a Python assignment nor a Cross-Platform
+  Development assignment still makes the editor-title action visible but
+  disabled, while the Exercise view hides the run row.
+- A Python assignment without a root-level `main.py` also leaves the
+  editor-title action visible but disabled.
 - The extension saves only dirty documents inside the current assignment
   folder. Files in sibling folders are not included, even when their paths
   share a prefix.

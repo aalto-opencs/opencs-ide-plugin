@@ -13,7 +13,9 @@ student files on its own.
   view container, with the linked assignment revealed in Course Parts.
 - A progress notification "Opening assignment from Aalto OpenCS".
 - The message "<assignment name> is selected. Download it from the Exercise
-  view."
+  view." The message is the same when the assignment is already downloaded.
+- When the assignment is already downloaded, its preferred file opens in an
+  editor.
 - When the student is not enrolled, a modal "You are not enrolled in this
   course." with **Enrol and Open**, and, when several course instances exist,
   a picker titled **Select a course version for enrolment**.
@@ -72,8 +74,10 @@ If the student has no enrolment in the linked course:
   caches when possible.
 - The extension never saves a local selection before the platform confirms the
   active course instance or the enrolment.
-- A link never downloads, redownloads, opens, submits, or overwrites
-  assignment files.
+- A link never downloads, redownloads, submits, or overwrites assignment
+  files. When the assignment is already downloaded, the link opens its
+  preferred file, as described in
+  [Opening the preferred file](./assignment-downloads.md#opening-the-preferred-file).
 
 ## Failures and Edge Cases
 
@@ -82,9 +86,12 @@ If the student has no enrolment in the linked course:
 - A failed or cancelled sign-in stops the link flow.
 - Cancelling the enrolment confirmation or the course instance picker leaves
   the link unresolved without changing local assignment files.
-- A missing enrolment, a missing active course instance, no available course
-  instances, a failed enrolment check, a missing assignment, and
-  non-programming content each produce a specific error.
+- A missing enrolment opens the "You are not enrolled in this course." dialog
+  instead of an error.
+- A missing active course instance, no available course instances, a failed
+  enrolment check, a missing assignment, and non-programming content each
+  produce a specific error. For example, non-programming content shows "Only
+  programming assignments can be opened in the IDE."
 - The extension shows network and platform errors and does not create an
   unverified local course or assignment selection.
 - If the extension cannot reveal the row after a successful selection, it
