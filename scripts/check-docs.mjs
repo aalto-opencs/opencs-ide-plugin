@@ -43,6 +43,8 @@ const avoidedTerms = [
 const terminologyExempt = new Set([
   'CHANGELOG.md',
   'README.marketplace.md',
+  // Repository automation policy, which uses the general meaning of these words.
+  '.github/DEPENDABOT_AUTOMERGE.md',
 ]);
 
 const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })

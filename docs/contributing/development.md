@@ -88,3 +88,6 @@ development settings:
 ```bash
 ./scripts/prepare-release.sh
 ```
+
+This command does not publish anything. Publishing starts only when a new
+version tag is pushed, as described in [Publishing](../publishing.md).

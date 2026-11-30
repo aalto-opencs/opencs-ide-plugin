@@ -1,0 +1,144 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      publish: ${{ steps.release.outputs.publish }}
+    steps:
+      - name: Check out repository and release history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Check release tag, version, and main branch
+        id: release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG_CREATED: ${{ github.event.created }}
+        run: |
+          node scripts/check-release.mjs
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Test release safeguards
+        run: node --test tests/release/*.test.mjs
+
+      - name: Prepare release changelog
+        run: node scripts/release-notes.mjs > release-notes.md
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run extension tests before publishing
+        if: steps.release.outputs.publish == 'true'
+        run: xvfb-run -a npm test
+
+      - name: Prepare production package
+        run: npm run prepare:release
+
+      - name: Package the production extension
+        working-directory: release
+        run: ../node_modules/.bin/vsce package --no-dependencies --out ../extension.vsix
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: opencs-vsix
+          path: |
+            extension.vsix
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: Publish to ${{ matrix.registry }}
+    needs: [build, release]
+    if: >-
+      github.repository == 'aalto-opencs/opencs-ide-plugin' &&
+      needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        registry: [vscode, open-vsx]
+    steps:
+      - name: Check out publishing tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          # Publishing jobs do not restore caches populated by build jobs.
+
+      - name: Install locked tools without lifecycle scripts
+        run: npm ci --ignore-scripts
+
+      - name: Download the tested VSIX
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: opencs-vsix
+          path: artifacts
+
+      - name: Publish to Visual Studio Marketplace with OIDC
+        if: matrix.registry == 'vscode'
+        run: ./node_modules/.bin/vsce publish --oidc --packagePath artifacts/extension.vsix
+
+      - name: Publish to Open VSX with OIDC
+        if: matrix.registry == 'open-vsx'
+        run: ./node_modules/.bin/ovsx publish artifacts/extension.vsix --trusted-publishing
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    if: >-
+      github.repository == 'aalto-opencs/opencs-ide-plugin' &&
+      needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download the tested VSIX and changelog
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: opencs-vsix
+
+      - name: Create GitHub Release with changelog and VSIX
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          name: OpenCS ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: extension.vsix
+          fail_on_unmatched_files: true

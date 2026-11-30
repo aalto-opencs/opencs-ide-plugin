@@ -17,6 +17,8 @@ on the OpenCS website instead.
 | Look up a command, view, or setting | [Commands, views, and settings](./reference/commands-settings-views.md) |
 | Understand how views stay up to date without too many requests | [Snapshot synchronization](./explanation/synchronization-and-request-budget.md) |
 | Understand why a design decision was made | [Architecture decisions](#architecture-decisions) |
+| Release a new version | [Publishing](./publishing.md) |
+| Update the extension icons | [Branding](./branding.md) |
 | See what changed in each release | [`CHANGELOG.md`](../CHANGELOG.md) |
 | Contribute code or documentation | [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
 

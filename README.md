@@ -1,5 +1,7 @@
 # Aalto OpenCS IDE
 
+<img src="media/aalto-opencs-ide-marketplace.png" alt="OpenCS bracket and cursor symbol on a pink tile" width="96" height="96">
+
 Aalto OpenCS IDE is a VS Code and VSCodium extension for
 [OpenCS](https://opencs.aalto.fi/en) programming assignments. It allows
 students to sign in, download an assignment, work on local files, submit, and
@@ -7,7 +9,7 @@ read the grading result without leaving the editor. The platform stays
 responsible for courses, grading, points, and completion, while the extension
 only works with local files and shows platform results.
 
-The extension is published as a preview with the identifier
+The extension is published with the identifier
 `aalto-opencs.aalto-opencs-ide`.
 
 **Students:** use the
@@ -40,6 +42,7 @@ configurations and release packaging, while
 | [Testing](docs/contributing/testing.md) | Run the tests and read their results |
 | [Feature reference](docs/reference/index.md) | Check exactly how a feature behaves |
 | [Architecture decisions](docs/index.md#architecture-decisions) | Understand why a design decision was made |
+| [Publishing](docs/publishing.md) | Release a new version |
 | [Changelog](CHANGELOG.md) | See what changed in each release |
 
 ## Code layout
