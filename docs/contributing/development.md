@@ -12,7 +12,8 @@ npm install
 ```
 
 Before you open a pull request, run the standard checks. They cover types,
-lint rules, the build, and the full Extension Host test suite:
+lint rules, the build, the full Extension Host test suite, and the
+documentation:
 
 ```bash
 npm run check-types
@@ -20,7 +21,11 @@ npm run lint
 npm run compile-tests
 npm run compile
 npm test
+npm run docs:check
 ```
+
+`npm run docs:check` checks the documentation. It is described in
+[`CONTRIBUTING.md`](../../CONTRIBUTING.md#documentation).
 
 ## Run the extension
 

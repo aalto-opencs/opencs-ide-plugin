@@ -73,8 +73,8 @@ their current, downloaded, and completed states.
 - Selecting an assignment does not download it. The Exercise view instead
   offers the appropriate download or local-work actions for the current state.
 - Previously opened assignment tabs remain available. If the student activates
-  a file under another assignment, the Exercise view warns that a different
-  exercise file is open and offers **Open Current Exercise**.
+  a file under another assignment, the Exercise view warns that a file from a
+  different assignment is open and offers **Open Current Exercise**.
 
 ## Failure Behavior
 

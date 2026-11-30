@@ -11,9 +11,8 @@ on the OpenCS website instead.
 | --- | --- |
 | Build, run, or test the extension | [Development](./contributing/development.md) |
 | Know exactly how a feature behaves | [Feature reference](./features/README.md) |
+| Look up a command, view, or setting | [Commands, views, and settings](./reference/commands-settings-views.md) |
 | Understand why a design decision was made | [Architecture decisions](#architecture-decisions) |
-| Look up a term | [Glossary (`CONTEXT.md`)](../CONTEXT.md) |
-| Write or update a page | [Writing documentation](./contributing/writing-docs.md) |
 | See what changed in each release | [`CHANGELOG.md`](../CHANGELOG.md) |
 | Contribute code or documentation | [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
 

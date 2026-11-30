@@ -12,8 +12,6 @@ Two or three plain sentences a student could understand. Start with what the
 feature does, then why it exists.
 -->
 
-<!-- Use the terms in CONTEXT.md and the style in docs/contributing/writing-docs.md. -->
-
 ## What the Student Sees
 
 <!--

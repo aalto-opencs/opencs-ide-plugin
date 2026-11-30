@@ -14,8 +14,8 @@ Host, the **Aalto OpenCS Test Tools** status item can:
 
 - mark a selected course's assignment complete locally;
 - clear all in-memory completion overrides;
-- change the selected course instance's cached end date to exercise warning
-  states; or
+- change the selected course instance's cached end date to show each warning
+  state; or
 - reset all extension test data after explicit confirmation.
 
 ### Launch profiles
