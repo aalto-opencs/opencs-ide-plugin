@@ -7,9 +7,9 @@
 Describes browser PKCE sign-in, secure session handling, account actions, and
 sign-out behavior.
 
-## Initial Setup and Assignment Folder
+## Initial Setup and Assignment Root
 
-[Initial Setup and Assignment Folder](./initial-setup.md)
+[Initial Setup and Assignment Root](./initial-setup.md)
 
 Describes setup-state transitions, per-student assignment-root selection, and
 the preservation boundary for external student files.
@@ -19,13 +19,13 @@ the preservation boundary for external student files.
 [Platform Assignment Deep Links](./assignment-deep-links.md)
 
 Describes identifier validation, resumable sign-in, enrolment confirmation,
-course-instance resolution, and safe exercise selection.
+course-instance resolution, and safe assignment selection.
 
-## Course Selection and Exercise Navigation
+## Course Selection and Assignment Navigation
 
-[Course Selection and Exercise Navigation](./course-selection-and-navigation.md)
+[Course Selection and Assignment Navigation](./course-selection-and-navigation.md)
 
-Describes active course-instance selection, programming-exercise navigation,
+Describes active course-instance selection, assignment navigation,
 completion state, end warnings, and offline course data.
 
 ## Snapshot Synchronization and Request Budget
@@ -39,8 +39,8 @@ progressive polling, transient failures, Pending recovery, and request budgets.
 
 [Assignment Download and Redownload](./assignment-downloads.md)
 
-Describes assignment-folder layout, safe starter extraction, download identity,
-workspace opening, and explicit replacement of student work.
+Describes assignment-folder layout, safe starter archive extraction, download
+identity, workspace opening, and explicit replacement of student work.
 
 ## Assignment Handout View
 
@@ -49,11 +49,12 @@ workspace opening, and explicit replacement of student work.
 Describes first-use placement, local Markdown rendering, live refresh, state
 messages, and Webview content safety.
 
-## Assignment Content-Version Verification
+## Assignment Content-Hash Verification
 
-[Assignment Content-Version Verification](./assignment-content-version.md)
+[Assignment Content-Hash Verification](./assignment-content-version.md)
 
-Describes download-time revision stability and advisory pre-submission checks.
+Describes download-time content hash stability and advisory pre-submission
+checks.
 
 ## Submission File Selection
 
@@ -73,8 +74,8 @@ authoritative outcomes.
 
 [Submission History and Result Details](./submission-history-and-results.md)
 
-Describes backend history synchronization, offline caching, current-exercise
-filtering, and failed-test or grader-error inspection.
+Describes platform history synchronization, offline caching,
+current-assignment filtering, and failed-test or grader-error inspection.
 
 ## Platform Status Check
 
@@ -90,12 +91,12 @@ limited meaning.
 Describes how local run and confirmed-submit snapshots are retained and sent
 with an assignment submission.
 
-## Python Syntax Checking
+## Syntax Checking
 
-[Python Syntax Checking](./python-syntax-checking.md)
+[Syntax Checking](./python-syntax-checking.md)
 
-Describes the local, non-executing syntax check available for Python
-assignments and its role in the submission flow.
+Describes the local, non-executing syntax check available for Python and
+Cross-Platform Development assignments and its role in the submission flow.
 
 ## Local Python Assignment Running
 
@@ -108,8 +109,8 @@ available, and how execution and run activity behave.
 
 [Local Public-Test Execution](./local-public-test-execution.md)
 
-Describes starter-derived Dart and Flutter public-test runners, local-only
-execution, workspace trust, debounce behavior, and advisory activity.
+Describes Dart and Flutter public-test runners derived from starter archives,
+local-only execution, workspace trust, debounce behavior, and advisory activity.
 
 ## Development Tools
 

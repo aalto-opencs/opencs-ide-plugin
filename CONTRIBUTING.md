@@ -1,7 +1,9 @@
 # Contributing
 
 Please use a pull request, describe the purpose of the change, and include
-relevant validation. Follow the development instructions in [README.md](README.md).
+relevant validation. Follow the development instructions in
+[docs/contributing/development.md](docs/contributing/development.md) and the
+[documentation rules](docs/contributing/writing-docs.md).
 
 ## Licensing your contributions
 

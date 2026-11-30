@@ -2,19 +2,19 @@
 
 ## Purpose
 
-Local assignment running lets a student execute the current Python exercise
-in an interactive IDE terminal before submitting it. The
-run is a local convenience and does not replace platform grading.
+Local assignment running lets a student execute the current Python assignment in
+an interactive editor terminal before submitting it. The run is a local
+convenience and does not replace platform grading.
 
 ## Actors
 
 - A signed-in student working on a downloaded Python assignment.
-- The desktop IDE, using the computer's Python command.
+- The desktop editor, using the computer's Python command.
 
 ## Main Flow
 
-1. The student selects and downloads a Python exercise whose assignment root
-   contains `main.py`.
+1. The student selects and downloads a Python assignment whose assignment
+   folder contains a root-level `main.py`.
 2. **Run Current Exercise** appears in the Exercise view, and the editor-title
    run action becomes visible and usable.
 3. When the student chooses it, the extension saves every unsaved document
@@ -32,22 +32,22 @@ run is a local convenience and does not replace platform grading.
   active editor belonging to that assignment and does not imply that the action
   is usable.
 - The visible action is usable only when all of the following are true:
-  - the extension is running in a desktop IDE host;
+  - the extension is running in a desktop editor;
   - the assignment workspace is trusted;
   - the current assignment is a valid extension-managed download;
   - the assignment is a Python assignment, as defined under Execution; and
-  - `main.py` exists as a file at the assignment root.
+  - `main.py` exists as a file at the root of the assignment folder.
 - Because the action targets the remembered current assignment, opening a
   different file does not change what will run.
 
 ### Exercise view
 
 - The Exercise view shows **Run Current Exercise** only when the remembered
-  current exercise is runnable: it is a recognized downloaded Python exercise
-  in a desktop IDE and contains root-level `main.py`.
-- The row runs the remembered current exercise, regardless of which editor tab
+  current assignment is runnable: it is a recognized downloaded Python
+  assignment in a desktop editor and contains root-level `main.py`.
+- The row runs the remembered current assignment, regardless of which editor tab
   is active.
-- Non-Python assignments, web IDE hosts, missing downloads, and assignments
+- Non-Python assignments, web editors, missing downloads, and assignments
   without root-level `main.py` do not show the row. An untrusted workspace also
   hides the local run row and explains the trust requirement for direct calls.
 
@@ -55,14 +55,14 @@ run is a local convenience and does not replace platform grading.
 
 - Local Python running supports only Python assignments.
 - A Python assignment is a download whose original starter archive contained
-  a root-level `main.py`; download metadata records this as
-  `localRuntime: "python"`. The course slug does not matter, so test and
-  seasonal course versions are supported. Downloads made before this detection
+  a root-level `main.py` and no public-test runner; assignment metadata records
+  this as `localRuntime: "python"`. The course slug does not matter, so test and
+  seasonal course instances are supported. Downloads made before this detection
   existed have no recorded runtime and remain supported only in the
   `introduction-to-programming` course; redownloading records the runtime.
-- The fixed entry point is `main.py` at the assignment root. The extension does
-  not infer another entry point from the active file or the submission
-  manifest.
+- The fixed entry point is `main.py` at the root of the assignment folder. The
+  extension does not infer another entry point from the active file or the
+  submission manifest.
 - The terminal working directory is the current assignment folder.
 - The run uses the saved Python command followed by `main.py`.
 
@@ -103,10 +103,10 @@ run is a local convenience and does not replace platform grading.
 
 ## Failure Behavior
 
-- If there is no signed-in student, assignment folder, current assignment, or
-  matching downloaded metadata, running stops and asks the student to select
-  and download an exercise.
-- A non-desktop IDE host reports that local Python execution is desktop-only.
+- If there is no signed-in student, assignment root, current assignment, or
+  matching assignment metadata, running stops and asks the student to select
+  and download an assignment.
+- A web editor reports that local Python execution is desktop-only.
 - A non-Python assignment reports that local running is not available for
   this assignment.
 - If any unsaved document inside the assignment cannot be saved, running stops
@@ -117,7 +117,7 @@ run is a local convenience and does not replace platform grading.
   and the not-found warning is shown.
 - Failure to retain activity does not block an otherwise valid
   local run.
-- Once the command is sent to the terminal, interpreter errors and program exit
+- Once the command is sent to the terminal, Python errors and program exit
   status remain visible in the terminal; the extension does not translate them
   into grading results or notifications.
 
@@ -138,9 +138,9 @@ run is a local convenience and does not replace platform grading.
 
 ## Interactions With Other Features
 
-- [Python Syntax Checking](./python-syntax-checking.md) shares the current
-  runnable-assignment usability condition with **Run Assignment**, but syntax
-  checking does not execute `main.py`.
+- [Syntax Checking](./python-syntax-checking.md) uses its own, broader
+  availability condition: it does not require a trusted workspace or
+  `main.py`, and it never executes the program.
 - [Assignment Activity History](./assignment-activity-history.md) retains
   compact selected-source activity until separate delivery after submission.
 - The remembered current assignment is scoped to the signed-in student and can
@@ -158,7 +158,8 @@ run is a local convenience and does not replace platform grading.
 
 ## Non-Goals
 
-- Providing local execution for WSD, `test-course`, or other courses.
+- Providing local execution for assignments whose starter archive has no
+  root-level `main.py`, such as WSD assignments.
 - Running the active editor file or allowing the student to select an entry
   point.
 - Reproducing the platform grader, tests, sandbox, or execution environment.

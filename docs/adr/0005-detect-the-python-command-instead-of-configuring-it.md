@@ -1,6 +1,6 @@
 # Detect the Python command instead of configuring it
 
-Students are CS1 beginners who cannot answer "python or python3?", so the IDE chooses the Python command itself: on the first Run or Check Syntax it starts each platform candidate (`python3`/`python` on macOS and Linux, `py`/`python` on Windows) as a short background version check and keeps the first that reports Python 3. It never types into the terminal and never runs student code to do this. The `aaltoOpenCsIde.pythonCommand` setting was removed, and the choice is stored per computer in extension state. **OpenCS: Select Python Command** is the only way to see or change it, including entering a custom command.
+Students are CS1 beginners who cannot answer "python or python3?", so the extension chooses the Python command itself: on the first Run or Check Syntax it starts each candidate for the operating system (`python3`/`python` on macOS and Linux, `py`/`python` on Windows) as a short background version check and keeps the first that reports Python 3. It never types into the terminal and never runs student code to do this. The `aaltoOpenCsIde.pythonCommand` setting was removed, and the choice is stored per computer in extension state. **Aalto OpenCS IDE: Select Python Command** is the only way to see or change it, including entering a custom command.
 
 ## Considered Options
 

@@ -1,17 +1,17 @@
-# Initial Setup and Assignment Folder
+# Initial Setup and Assignment Root
 
 ## Purpose
 
 Initial setup guides each student through authentication and selection of a
-local root where the extension may create course and assignment folders before
-the normal working views become available.
+local assignment root where the extension may create course and assignment
+folders before the normal working views become available.
 
 ## Main Flow
 
-1. After extension initialization, a signed-out user sees the Authentication
-   setup view.
+1. After extension initialization, a signed-out student sees the
+   Authentication setup view.
 2. Successful sign-in reveals Assignment Folder setup when that student has no
-   saved root.
+   saved assignment root.
 3. **Choose Assignment Folder** explains what the folder contains and opens a
    folder-only picker.
 4. A selected root is stored for that student, all UI state is refreshed, and
@@ -32,21 +32,22 @@ the normal working views become available.
 - Account can reopen the same folder-selection flow after setup.
 - Changing the root changes where future downloads and downloaded-state checks
   occur. It does not move, merge, or delete files in the previous root.
-- Existing course and current-exercise selections are retained when the root
-  changes, but an assignment is treated as downloaded only if matching metadata
-  exists beneath the newly selected root.
+- Existing course and current-assignment selections are retained when the root
+  changes, but an assignment is treated as downloaded only if matching
+  assignment metadata exists beneath the newly selected root.
 
 ## Outcomes
 
-- The selected path becomes the parent of per-student, course, instance, and
-  assignment directories.
+- The selected path becomes the parent of per-student, course,
+  course-instance, and assignment folders.
 - Ordinary restarts restore the saved root for the same student.
 - Sign-out hides working views but preserves the student's folder selection for
   later sign-in.
 
 ## Failure Behavior
 
-- A signed-out user cannot select an assignment root and is asked to sign in.
+- A signed-out student cannot select an assignment root and is asked to sign
+  in.
 - Cancelling or declining folder selection makes no state change.
 - A stored path that was moved or deleted remains selected until the student
   chooses another root; filesystem operations then report their normal errors.
@@ -58,14 +59,14 @@ the normal working views become available.
 - A complete uninstall followed by reinstall clears extension-owned setup
   state that survived uninstall but preserves assignment files outside extension
   storage.
-- A temporary fresh-profile development launch starts without the normal IDE
+- A temporary fresh-profile development launch starts without the normal editor
   profile's saved extension setup.
 
 ## Interactions With Other Features
 
 - [Authentication and Account Management](./authentication.md) establishes the
   student scope and Account entry point.
-- [Course Selection and Exercise Navigation](./course-selection-and-navigation.md)
+- [Course Selection and Assignment Navigation](./course-selection-and-navigation.md)
   becomes available after sign-in and folder selection.
 - [Assignment Download and Redownload](./assignment-downloads.md) creates its
   hierarchy under the selected root.
@@ -83,7 +84,7 @@ the normal working views become available.
 - Automatically selecting a course.
 - Validating or importing arbitrary pre-existing folders without matching
   assignment metadata.
-- Synchronizing assignment roots between IDE installations.
+- Synchronizing assignment roots between editor installations.
 
 ## Open Questions
 

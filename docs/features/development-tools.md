@@ -12,15 +12,15 @@ platform results or shipping test-only controls in production bundles.
 In a non-production development bundle running as an Extension Development
 Host, the **Aalto OpenCS Test Tools** status item can:
 
-- mark a selected course's programming exercise complete locally;
+- mark a selected course's assignment complete locally;
 - clear all in-memory completion overrides;
-- change the selected instance's cached end date to exercise warning states;
-  or
+- change the selected course instance's cached end date to exercise warning
+  states; or
 - reset all extension test data after explicit confirmation.
 
 ### Launch profiles
 
-- **Fresh User Layout** uses a temporary IDE profile and forces the local
+- **Fresh User Layout** uses a temporary editor profile and forces the local
   platform URLs: API `http://localhost:8842/api` and website
   `http://localhost:7799`.
 - **Fresh Production Profile** uses a temporary profile and forces the
@@ -45,15 +45,15 @@ Host, the **Aalto OpenCS Test Tools** status item can:
 - Production builds always use the production API and website URLs, even if old
   URL values remain in editor settings.
 - Development completion overrides are stored only in memory and are scoped by
-  student, course, course instance, and exercise.
+  student, course, course instance, and assignment.
 - Completion overrides affect Course Parts display only; they do not create
-  backend submissions, points, or persisted grading results.
-- Changing an instance end date edits only cached local selection metadata for
-  warning tests.
+  platform submissions, points, or persisted grading results.
+- Changing a course-instance end date edits only cached local selection
+  metadata for warning tests.
 - Reset All clears sessions, assignment roots, course selections and caches,
   current assignments, submission history, queued activity, and completion
   overrides.
-- Reset All preserves downloaded assignment files and backend data.
+- Reset All preserves downloaded assignment files and platform data.
 - Production bundles compile development controllers and the status item out of
   the extension.
 
@@ -67,11 +67,11 @@ Host, the **Aalto OpenCS Test Tools** status item can:
 
 ## Interactions With Other Features
 
-- [Course Selection and Exercise Navigation](./course-selection-and-navigation.md)
-  displays completion overrides and instance-end warnings.
+- [Course Selection and Assignment Navigation](./course-selection-and-navigation.md)
+  displays completion overrides and course-instance end warnings.
 - [Authentication and Account Management](./authentication.md) supplies the
   real platform session used by development tools.
-- [Initial Setup and Assignment Folder](./initial-setup.md) is reset without
+- [Initial Setup and Assignment Root](./initial-setup.md) is reset without
   deleting external student files.
 
 ## Important Constraints
@@ -88,7 +88,7 @@ Host, the **Aalto OpenCS Test Tools** status item can:
 
 - Providing student-facing cheats or completion controls.
 - Persisting completion overrides across extension restarts.
-- Resetting backend enrolments or submissions.
+- Resetting platform enrolments or submissions.
 - Providing built-in mock platform data.
 - Running automated grader submissions from the fresh production profile.
 

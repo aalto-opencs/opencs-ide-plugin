@@ -2,34 +2,35 @@
 
 ## Purpose
 
-Authentication connects an IDE installation to a student's OpenCS account
+Authentication connects an editor installation to a student's OpenCS account
 without placing platform credentials or a session token in an extension URI.
 Account management then lets the student inspect the active identity, change
-the assignment folder, and sign out.
+the assignment root, and sign out.
 
 ## Actors
 
 - A student signing in through the OpenCS website.
-- The student's browser and compatible IDE.
+- The student's browser and compatible editor.
 - The OpenCS platform issuing and exchanging a short-lived authorization code.
 
 ## Main Flow
 
 ### Browser sign-in
 
-1. The student chooses **Sign In** from the Authentication view or command
-   palette.
+1. The student chooses **Sign In with Browser** in the Authentication view,
+   or **Sign In** from the command palette.
 2. The extension creates a new PKCE verifier, challenge, and state value, then
    opens the platform's IDE sign-in page in the browser.
-3. The student authenticates using a login method offered by the platform.
+3. The student authenticates using a sign-in method offered by the platform.
 4. The platform redirects a one-time authorization code and the original state
    value to the extension's callback URI.
 5. The extension accepts the callback only when it belongs to the active
    attempt and its state value matches.
 6. The extension exchanges the code and PKCE verifier for a session containing
    a token, numeric student identifier, and email address.
-7. The session is stored in the IDE's secret storage, the student is told which
-   email signed in, and the extension refreshes its setup and working views.
+7. The session is stored in the editor's secret storage, the student is told
+   which email signed in, and the extension refreshes its setup and working
+   views.
 
 ### Account actions
 
@@ -52,7 +53,7 @@ the assignment folder, and sign out.
 ### Authorization attempt
 
 - Browser sign-in waits at most five minutes for its callback.
-- The callback URI uses the running IDE's URI scheme and the full extension
+- The callback URI uses the running editor's URI scheme and the full extension
   identifier `aalto-opencs.aalto-opencs-ide`.
 - A callback is handled only at `/auth/callback` while a sign-in attempt is
   pending.
@@ -75,7 +76,7 @@ the assignment folder, and sign out.
 - The IDE exchange response intentionally contains only the token, student
   identifier, and email. Student first and last names are not required.
 - A session is saved only after a successful authorization-code exchange.
-- The session survives ordinary IDE restarts and extension updates.
+- The session survives ordinary editor restarts and extension updates.
 - Invalid JSON or a structurally invalid value found in secret storage is
   treated as signed out and removed.
 - A complete uninstall followed by reinstall clears extension-owned session
@@ -106,7 +107,7 @@ the assignment folder, and sign out.
    message. Commands that triggered the request do not show a second error,
    including requests a running download or submission sends after the
    session was already cleared. Submission stops instead of offering to
-   submit an unverified assignment version.
+   submit an assignment whose content hash is unverified.
 5. Unlike **Sign Out**, expiry keeps queued assignment activity, course
    selections, and caches so they resume after the same student signs in again.
 
@@ -165,15 +166,15 @@ the assignment folder, and sign out.
 
 ## Interactions With Other Features
 
-- Assignment folders, selected courses, current assignments, course caches,
+- Assignment roots, selected courses, current assignments, course caches,
   and submission history are scoped using the authenticated student identifier.
 - [Assignment Activity History](./assignment-activity-history.md) is cleared
   for the signing-out student because it can contain source snapshots.
 - A platform assignment deep link can start browser sign-in and resume the
   linked-assignment flow only after sign-in succeeds.
 - Sign-in and sign-out trigger the shared UI refresh so authentication, setup,
-  course, exercise, handout, submission, and local-execution state do not retain
-  the previous session's visible state.
+  course, assignment, handout, submission, and local-execution state do not
+  retain the previous session's visible state.
 
 ## Important Constraints
 
@@ -191,7 +192,7 @@ the assignment folder, and sign out.
 
 - Collecting a platform password inside the extension.
 - Placing a session token in a browser callback or ordinary persisted state.
-- Requiring a student's first name or last name for IDE workflows.
+- Requiring a student's first name or last name for extension workflows.
 - Revoking or deleting the student's platform account during local sign-out.
 - Clearing downloaded work or all reusable per-student state during sign-out.
 

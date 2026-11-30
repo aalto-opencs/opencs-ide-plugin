@@ -2,16 +2,16 @@
 
 ## Purpose
 
-Submission history keeps backend results for the selected course available in
-the IDE and lets the student inspect failures for the current exercise, including
-when a later refresh is temporarily offline.
+Submission history keeps platform results for the selected course available in
+the editor and lets the student inspect failures for the current assignment,
+including when a later refresh is temporarily offline.
 
 ## Main Flow
 
 1. The Submissions view immediately renders the validated local snapshot for
-   the current student, course instance, and exercise.
-2. At startup or after selecting an exercise, the submission-history
-   coordinator synchronizes only that exercise when its snapshot is stale.
+   the current student, course instance, and assignment.
+2. At startup or after selecting an assignment, the submission-history
+   coordinator synchronizes only that assignment when its snapshot is stale.
 3. One history response updates every returned submission status, including
    pending statuses, and replaces the rendered snapshot without individual
    status requests.
@@ -22,24 +22,24 @@ when a later refresh is temporarily offline.
 
 ## Rules & Conditions
 
-- History is scoped by student, course slug, course instance, exercise, and
+- History is scoped by student, course slug, course instance, assignment, and
   submission identifier.
-- Synchronization covers only the current programming exercise in the selected
-  course instance.
+- Synchronization covers only the current assignment in the selected course
+  instance.
 - A successful history response stays fresh for 30 seconds. Its timestamp is
   persisted with the scope so a restart does not discard valid freshness.
 - Equivalent concurrent synchronizations share one history request.
 - Manual submission refresh bypasses freshness but still joins a matching
   request already in progress.
-- Backend synchronization adds or updates matching submission identifiers but
+- Platform synchronization adds or updates matching submission identifiers but
   does not remove cached entries that are absent from a later response.
 - Duplicate submission identifiers are collapsed, and entries are sorted by
   submission time newest first.
 - The shared local history cache retains at most the newest 50 entries across
   students and course scopes.
-- The visible view shows only the remembered current exercise.
+- The visible view shows only the remembered current assignment.
 - Tree rendering, repeated child reads, and tree refresh events never initiate
-  backend requests.
+  platform requests.
 - Pending entries returned by history are merged as returned. History
   synchronization does not follow them with individual status requests.
 - Result labels distinguish Pending, Passed, Failed, and Grading error.
@@ -70,17 +70,17 @@ when a later refresh is temporarily offline.
   flow described in [Authentication](./authentication.md).
 - If no cached rows exist, the view remains empty until a later successful
   refresh.
-- Invalid backend history or status data is rejected rather than persisted.
+- Invalid platform history or status data is rejected rather than persisted.
 - A failed test with no returned details remains visible and explains that no
   error details were returned.
 - Opening a detail document does not mutate the submission or grading state.
 
 ## Edge Cases
 
-- Switching the current exercise changes the visible rows without deleting
-  stored history for other exercises.
-- Switching course instances separates histories even when exercise identifiers
-  are shared.
+- Switching the current assignment changes the visible rows without deleting
+  stored history for other assignments.
+- Switching course instances separates histories even when assignment
+  identifiers are shared.
 - An accepted submission can remain pending across restarts and be updated by a
   later normal or manual history synchronization.
 
@@ -88,14 +88,15 @@ when a later refresh is temporarily offline.
 
 - [Submission and Grading](./submission-and-grading.md) adds new pending entries
   and updates them during immediate polling.
-- [Course Selection and Exercise Navigation](./course-selection-and-navigation.md)
-  supplies the selected course instance and current exercise.
+- [Course Selection and Assignment Navigation](./course-selection-and-navigation.md)
+  supplies the selected course instance and current assignment.
 - Signing out hides all history by removing the active student scope but keeps
   reusable cached submission history for that student.
 
 ## Important Constraints
 
-- Cached history is an offline display aid; the backend remains authoritative.
+- Cached history is an offline display aid; the platform remains
+  authoritative.
 - Refreshing history for one selected course must not erase cached history for
   other students or course instances.
 - Detailed grader output is displayed to the student but must not be logged.
@@ -103,7 +104,7 @@ when a later refresh is temporarily offline.
 ## Non-Goals
 
 - Synchronizing every enrolled course in the background.
-- Showing submissions from other exercises while a current exercise is
+- Showing submissions from other assignments while a current assignment is
   selected.
 - Editing, deleting, or regrading platform submissions.
 - Inferring points from test counts.
@@ -115,6 +116,6 @@ when a later refresh is temporarily offline.
   one history request for multiple pending entries. Broad extension-host
   coverage of view focus, editor navigation, and accessibility announcements
   remains limited.
-- It remains undecided whether a successful backend synchronization should
-  remove cached entries that the backend no longer returns for that course
+- It remains undecided whether a successful platform synchronization should
+  remove cached entries that the platform no longer returns for that course
   scope.

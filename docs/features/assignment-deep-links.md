@@ -3,23 +3,23 @@
 ## Purpose
 
 Assignment deep links let an OpenCS platform page select the corresponding
-programming exercise in the IDE while preserving authentication, enrolment,
+assignment in the extension while preserving authentication, enrolment,
 course-instance, and download safety rules.
 
 ## Main Flow
 
-1. The IDE receives an `/assignments/open` URI containing a course slug and
-   exercise UUID.
+1. The editor receives an `/assignments/open` URI containing a course slug and
+   assignment UUID.
 2. If the student is signed out, the extension runs normal browser sign-in and
    resumes only after it succeeds.
-3. The extension loads live enrolments and resolves the course's backend active
-   instance.
-4. It loads live course structure and verifies that the UUID identifies a
-   programming exercise in that course.
-5. It saves the course instance and exercise as the student's current
-   selection, refreshes the UI, opens the Aalto OpenCS view, and reveals the
-   exercise in Course Parts.
-6. The student is told to download the selected exercise from the Exercise
+3. The extension loads live enrolments and resolves the course's active course
+   instance on the platform.
+4. It loads live course structure and verifies that the UUID identifies an
+   assignment in that course.
+5. It saves the course instance and assignment as the student's current
+   selection, refreshes the UI, opens the Aalto OpenCS IDE view, and reveals the
+   assignment in Course Parts.
+6. The student is told to download the selected assignment from the Exercise
    view.
 
 ### Enrolment flow
@@ -29,48 +29,48 @@ If the student has no enrolment for the linked course:
 1. The extension requires explicit **Enrol and Open** confirmation.
 2. It loads available course instances and asks the student to choose when
    there is more than one.
-3. It uses the platform active-instance operation, which creates the enrolment
-   when needed.
+3. It uses the platform operation that sets the active course instance, which
+   creates the enrolment when needed.
 4. It reloads enrolments and saves local selections only after the platform
-   confirms the chosen instance as active.
+   confirms the chosen course instance as active.
 
 ## Rules & Conditions
 
-- The course parameter must be a lowercase, hyphen-separated slug.
-- The exercise parameter must be a valid UUID.
+- The `course` parameter must be a lowercase, hyphen-separated slug.
+- The `exercise` parameter must be a valid UUID.
 - Only the exact `/assignments/open` route is handled as an assignment link.
 - Resolution uses live enrolments and course structure rather than offline
   cache, stale local selections, or names supplied by the link.
-- An existing enrolment must have a valid active instance.
-- A linked exercise must be listed in the specified course's IDE course
+- An existing enrolment must have a valid active course instance.
+- A linked assignment must be listed in the specified course's IDE course
   structure and have type `programming-exercise`. An assignment that is not
   IDE-available is reported as not available in the IDE for that course.
-- When one enrolment instance is available, it is selected without an instance
-  picker after enrolment confirmation. Multiple instances require a choice and
-  show their date ranges when available.
+- When one course instance is available, it is selected without a
+  course-instance picker after enrolment confirmation. Multiple course
+  instances require a choice and show their date ranges when available.
 - Successful resolution updates both the selected course instance and current
-  exercise for the signed-in student. It also refreshes course caches when
+  assignment for the signed-in student. It also refreshes course caches when
   possible.
 
 ## Outcomes
 
 - A valid link focuses the extension and selects and reveals the linked
-  exercise.
+  assignment.
 - The link never downloads, redownloads, opens, submits, or overwrites assignment
   files automatically.
-- Cancelling sign-in, enrolment confirmation, or instance selection leaves the
-  link unresolved without changing local assignment files.
+- Cancelling sign-in, enrolment confirmation, or course-instance selection
+  leaves the link unresolved without changing local assignment files.
 
 ## Failure Behavior
 
 - Invalid parameters show a generic invalid-link message and make no API
   request.
 - Failed or cancelled sign-in stops the link flow.
-- Missing enrolment, missing active instance, unavailable course versions,
-  failed enrolment verification, missing exercises, and non-programming
-  exercises produce specific errors.
+- Missing enrolment, missing active course instance, unavailable course
+  instances, failed enrolment verification, missing assignments, and
+  non-programming content produce specific errors.
 - Network and platform errors are shown and do not create an unverified local
-  course or exercise selection.
+  course or assignment selection.
 - Failure to reveal the row after successful selection does not download or
   mutate student files.
 
@@ -78,23 +78,23 @@ If the student has no enrolment for the linked course:
 
 - [Authentication and Account Management](./authentication.md) supplies the
   resumable sign-in flow.
-- [Course Selection and Exercise Navigation](./course-selection-and-navigation.md)
-  owns the selected instance and current exercise state.
+- [Course Selection and Assignment Navigation](./course-selection-and-navigation.md)
+  owns the selected course instance and current assignment state.
 - [Assignment Download and Redownload](./assignment-downloads.md) remains an
   explicit later student action.
 
 ## Important Constraints
 
-- Link parameters are identifiers only; names, instance choices, enrolment, and
-  exercise type must be resolved from the platform.
-- Local selection must never be saved before backend active-instance or
-  enrolment confirmation.
+- Link parameters are identifiers only; names, course-instance choices,
+  enrolment, and assignment type must be resolved from the platform.
+- Local selection must never be saved before the platform confirms the active
+  course instance or enrolment.
 
 ## Non-Goals
 
 - Deep-linking directly to a local file or submission result.
-- Automatically choosing among multiple instances without student input.
-- Opening non-programming exercises in the IDE.
+- Automatically choosing among multiple course instances without student input.
+- Opening non-programming content in the extension.
 - Bypassing assignment prerequisites or submission validation.
 
 ## Open Questions

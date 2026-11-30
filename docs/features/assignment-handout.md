@@ -2,16 +2,16 @@
 
 ## Purpose
 
-The Assignment Handout view renders the current downloaded exercise's local
+The Assignment Handout view renders the current downloaded assignment's local
 Markdown handout beside the student's code without allowing handout content to
 execute scripts.
 
 ## Main Flow
 
-1. A student with a downloaded current exercise chooses **Show Assignment
+1. A student with a downloaded current assignment chooses **Show Assignment
    Handout** from Course Parts or Exercise.
 2. On first use, the extension explains that the student must choose a view
-   location and invokes the IDE's view-placement action after confirmation.
+   location and invokes the editor's view-placement action after confirmation.
 3. Once the view has been resolved, later uses focus it directly.
 4. The extension reads `assignment-handout.md` from the recognized assignment
    folder, converts it to HTML, and displays it under an Assignment Handout
@@ -20,8 +20,9 @@ execute scripts.
 
 ## Rules & Conditions
 
-- The view uses the signed-in student's assignment root and current exercise.
-- Handout display requires matching downloaded-assignment metadata.
+- The view uses the signed-in student's assignment root and current
+  assignment.
+- Handout display requires matching assignment metadata.
 - The enabled-view preference is stored globally so the student is not asked
   to choose a location on every use.
 - Markdown raw HTML is disabled and appears as escaped text.
@@ -37,19 +38,19 @@ execute scripts.
 
 ## Outcomes
 
-- A valid local handout is rendered using the IDE theme-aware handout
+- A valid local handout is rendered using the editor theme-aware handout
   stylesheet.
-- The view follows the remembered current exercise rather than the active editor
-  file.
+- The view follows the remembered current assignment rather than the active
+  editor file.
 - Closing or disposing the view stops its filesystem watcher.
 
 ## Failure Behavior
 
 - Signed-out state asks the student to sign in.
-- Missing current exercise or assignment root asks the student to select an
-  exercise.
-- An exercise that is not recognized as downloaded asks the student to download
-  it.
+- Missing current assignment or assignment root asks the student to select an
+  assignment.
+- An assignment that is not recognized as downloaded asks the student to
+  download it.
 - A missing handout recommends redownload; other read failures report that the
   handout could not be read.
 - Cancelling first-use placement leaves the handout hidden and does not mark the
@@ -60,9 +61,9 @@ execute scripts.
 
 - [Assignment Download and Redownload](./assignment-downloads.md) generates and
   restores the local handout.
-- [Course Selection and Exercise Navigation](./course-selection-and-navigation.md)
-  determines the current exercise.
-- Sign-in, folder, course, exercise, download, and redownload changes refresh
+- [Course Selection and Assignment Navigation](./course-selection-and-navigation.md)
+  determines the current assignment.
+- Sign-in, folder, course, assignment, download, and redownload changes refresh
   the visible handout through the shared UI refresh.
 
 ## Important Constraints
@@ -76,7 +77,7 @@ execute scripts.
 - Executing scripts or raw HTML from assignment content.
 - Editing the handout through the Webview.
 - Treating the rendered handout as proof that starter content is current.
-- Rendering a handout before the exercise is downloaded.
+- Rendering a handout before the assignment is downloaded.
 
 ## Open Questions
 

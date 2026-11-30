@@ -37,7 +37,7 @@ API failure.
 
 ## Interactions With Other Features
 
-- [Assignment Content-Version Verification](./assignment-content-version.md)
+- [Assignment Content-Hash Verification](./assignment-content-version.md)
   uses status to decide whether failed hash retrieval is unverified or fully
   platform-unavailable.
 - Course and submission views have their own network-first cache fallback and
@@ -46,7 +46,7 @@ API failure.
 ## Important Constraints
 
 - Never attach the student's authorization token to the public health check.
-- Do not expose private URLs or backend error details in the availability
+- Do not expose private URLs or platform error details in the availability
   notification.
 
 ## Non-Goals

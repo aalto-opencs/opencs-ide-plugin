@@ -1,13 +1,13 @@
-# Coordinate plugin API synchronization
+# Coordinate extension API synchronization
 
-Backend reads are owned by feature-level synchronization coordinators rather
+Platform reads are owned by feature-level synchronization coordinators rather
 than VS Code tree providers. Coordinators keep validated snapshots, coalesce
 identical in-flight reads, apply endpoint-specific freshness windows, and emit
 one tree refresh only when displayed state materially changes. This prevents a
-UI refresh from multiplying backend requests while preserving the existing
+UI refresh from multiplying platform requests while preserving the existing
 offline-cache behavior and repository boundaries.
 
-Course enrolments and structure remain fresh for five minutes; exercise points
+Course enrolments and structure remain fresh for five minutes; assignment points
 and submission history remain fresh for 30 seconds. Cached state is rendered
 immediately on startup and revalidated in the background. Manual refresh
 bypasses freshness windows but joins an equivalent request already in flight.
@@ -23,11 +23,12 @@ failures and malformed responses stop immediately. A history response supplies
 the statuses of its submissions, so it is not followed by per-pending-submission
 status requests.
 
-One plugin instance permits at most three concurrent API requests, of which no
+One running extension permits at most three concurrent API requests, of which no
 more than two may be background synchronization. Foreground workflow requests
 take priority, and ordinary failures are not retried outside the polling policy.
-This decision changes only the plugin; a future IDE-specific aggregate endpoint
-may replace several repository reads without changing coordinator consumers.
+This decision changes only the extension; a future extension-specific aggregate
+endpoint may replace several repository reads without changing coordinator
+consumers.
 
 ## Considered Options
 

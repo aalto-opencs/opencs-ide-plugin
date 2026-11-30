@@ -1,13 +1,13 @@
 # Assignment Activity History
 
-The extension records compact IDE action logs for each signed-in student and
+The extension records compact activity logs for each signed-in student and
 assignment. It sends a completed log separately after normal submission
 creation succeeds.
 
 Assignment activity history gives the platform a bounded reconstruction of the
 recent source changes that led to a submission. The extension records local
 runs, public-test attempts, and confirmed submissions, while the platform stores
-accepted IDE action logs as event metadata.
+accepted activity logs as event metadata.
 
 Activity recording supports the submission workflow but never determines
 grading, completion, or points.
@@ -78,7 +78,7 @@ documents, collects the resolved submission files, and records their diffs from
 the preceding state. The action remains recorded even when no file changed.
 Normal terminal execution then continues independently of activity delivery.
 
-Event-log delivery failure does not fail grading or show an activity warning.
+Activity-log delivery failure does not fail grading or show an activity warning.
 The completed batch remains scoped in global state when delivery fails.
 Pending batches flush oldest-first at startup, after sign-in, and after every
 successful submission while the student remains authenticated. A retryable
@@ -102,9 +102,9 @@ the activity request fails.
 
 ## Active-Log Limit
 
-The complete serialized event-log request may contain at most 256 KiB
+The complete serialized activity-log request may contain at most 256 KiB
 (262,144 bytes), including `eventType`, the submission UUID, metadata field
-names, and the action log. The extension accounts for the fixed-length UUID
+names, and the activity log. The extension accounts for the fixed-length UUID
 before the platform has assigned the real submission UUID. There is no separate
 entry-count limit.
 
@@ -138,6 +138,10 @@ retryable. HTTP 401 pauses delivery until authentication is restored. Malformed,
 forbidden, missing, oversized, or conflicting batches reported with HTTP 400,
 403, 404, 409, or 413 are discarded as non-retryable.
 
+When the session expires, in-flight delivery for that student is cancelled but
+the active log and undelivered batches are kept. Delivery resumes after the
+same student signs in again.
+
 Signing out deletes that student's active and completed local logs, including
 undelivered batches. Resetting all extension state in development deletes all
 students' local activity.
@@ -150,7 +154,7 @@ with:
 - the authenticated student's `user_id`;
 - the `ide-action-log` event type;
 - metadata containing the submission UUID and raw activity array; and
-- the server receipt time in `created_at`.
+- the platform receipt time in `created_at`.
 
 The client sends:
 
@@ -175,7 +179,7 @@ The client sends:
 }
 ```
 
-The event-log endpoint applies a dedicated schema and verifies that:
+The `/api/event-logs` endpoint applies a dedicated schema and verifies that:
 
 - the submission exists and belongs to the authenticated student;
 - exam submissions are not accepted;
@@ -186,7 +190,7 @@ The event-log endpoint applies a dedicated schema and verifies that:
 - the complete HTTP request does not exceed 256 KiB.
 
 Invalid activity cannot roll back or invalidate the already accepted
-submission. The generic event-log storage does not enforce idempotency or
+submission. The generic `event_log` storage does not enforce idempotency or
 one-row-per-submission uniqueness.
 
 ## Important Constraints
@@ -202,7 +206,7 @@ one-row-per-submission uniqueness.
 ## Non-Goals
 
 - Recording every edit, syntax check, terminal output, grader output, or
-  arbitrary IDE interaction.
+  arbitrary editor interaction.
 - Synchronizing an active log before a submission exists.
 - Reconstructing a complete or permanent edit history.
 - Using activity to infer correctness, completion, or scores.

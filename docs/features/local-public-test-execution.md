@@ -8,11 +8,11 @@ result is advisory terminal output; platform grading remains authoritative.
 
 ## Main Flow
 
-1. The student downloads or redownloads a Cross-Platform Development exercise.
+1. The student downloads or redownloads a Cross-Platform Development assignment.
 2. The extension inspects the original starter archive and stores one fixed
    runner in the assignment metadata when the layout is supported.
-3. **Run Public Tests** appears in the editor title and Exercise view on a
-   trusted desktop IDE host.
+3. **Run Public Tests** appears in the editor title and Exercise view in a
+   trusted desktop editor.
 4. The extension saves dirty documents inside the assignment folder and records
    a `public-test` compact diff using the normal submission-file policy.
 5. It opens a new terminal rooted at the assignment folder and sends the fixed
@@ -20,7 +20,7 @@ result is advisory terminal output; platform grading remains authoritative.
 
 ## Supported Runners
 
-| Starter shape | Stored runner | Command |
+| Starter archive shape | Stored runner | Command |
 | --- | --- | --- |
 | Root-level `main_test.dart` with no package test layout | `dart-main-test` | `dart run main_test.dart` |
 | Dart files beneath `test/` and a Dart `test` dependency | `dart-test` | `dart test` |
@@ -38,7 +38,7 @@ extension never accepts an arbitrary command from assignment metadata.
   workspaces block both **Run Assignment** and **Run Public Tests**.
 - Each accepted click creates a new interactive terminal. A second click within
   one second is ignored; later clicks may start another terminal.
-- Public tests run from the assignment root and do not install dependencies,
+- Public tests run from the assignment folder and do not install dependencies,
   discover executables, or enforce toolchain versions.
 - Existing downloads remain usable for editing and submission, but must be
   explicitly redownloaded before public-test metadata can be derived.
@@ -64,7 +64,7 @@ extension never accepts an arbitrary command from assignment metadata.
 - [Assignment Download and Redownload](./assignment-downloads.md) owns archive
   validation and runner metadata.
 - [Assignment Activity History](./assignment-activity-history.md) describes the
-  queued `public-test` diff and later separate event-log transport.
+  queued `public-test` diff and later separate activity-log transport.
 - [Local Python Assignment Running](./local-python-assignment-running.md)
   describes the separate Python **Run Assignment** action.
 - [Submission and Grading](./submission-and-grading.md) remains authoritative
