@@ -5,6 +5,7 @@
 .env.test.example
 .agents/**
 AGENTS.md
+CONTEXT.md
 DEVELOPMENT_DIARY.md
 out/**
 node_modules/**

@@ -428,6 +428,8 @@
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "check-types": "tsc --noEmit",
+    "docs:reference": "node scripts/docs-reference.mjs",
+    "docs:check": "node scripts/check-docs.mjs",
     "lint": "eslint src",
     "test": "vscode-test",
     "test:ui": "./scripts/run-ui-tests.sh",

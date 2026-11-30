@@ -1,7 +1,45 @@
 # Contributing
 
 Please use a pull request, describe the purpose of the change, and include
-relevant validation. Follow the development instructions in [README.md](README.md).
+relevant validation. Follow the development instructions in
+[docs/contributing/development.md](docs/contributing/development.md) and the
+testing guide in [docs/contributing/testing.md](docs/contributing/testing.md).
+
+## Documentation
+
+Update the documentation in the same pull request as the behavior it
+describes. This keeps the pages and the code from drifting apart. Each page
+has one purpose, and the purpose decides its folder:
+
+| Page | Folder | Template |
+| --- | --- | --- |
+| Exact behavior of one feature | `docs/reference/` | [reference](docs/contributing/templates/reference.md) |
+| Why something works the way it does | `docs/explanation/` | [explanation](docs/contributing/templates/explanation.md) |
+| A design decision | `docs/adr/` | [ADR](docs/contributing/templates/adr.md) |
+| Building, running, or testing | `docs/contributing/` | — |
+
+Link every new page from [`docs/index.md`](docs/index.md). Aim for pages
+under 200 lines, and split a page into a folder with an `index.md` once it
+passes 300 lines. Write each fact in one page only and link to it from the
+others, since copies drift apart.
+
+`docs/reference/commands-settings-views.md` is generated from
+`package.json`. Run `npm run docs:reference` after changing contributed
+commands, views, or settings. Also add a line to `CHANGELOG.md` for every
+change that students can notice.
+
+`npm run docs:check` runs in CI and fails when:
+
+- a relative link points to a file that is not tracked, or to a missing
+  heading;
+- a page mentions a private file that `.gitignore` excludes;
+- running text uses an avoided term, for example `exercise` instead of
+  `assignment` or `backend` instead of `platform`. The full list is in
+  `scripts/check-docs.mjs`. UI labels in bold and
+  code spans are not checked, so quote labels exactly as the UI shows them;
+- the generated reference page does not match `package.json`.
+
+It also warns, without failing, about pages over 300 lines.
 
 ## Licensing your contributions
 

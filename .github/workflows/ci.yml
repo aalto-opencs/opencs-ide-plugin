@@ -37,6 +37,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check documentation
+        if: runner.os == 'Linux'
+        run: npm run docs:check
+
       - name: Run tests on Linux
         if: runner.os == 'Linux'
         run: xvfb-run -a npm test
