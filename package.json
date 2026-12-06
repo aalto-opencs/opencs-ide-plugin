@@ -453,7 +453,7 @@
     "ovsx": "1.4.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.61.1",
-    "vscode-extension-tester": "^8.28.1"
+    "vscode-extension-tester": "^8.31.0"
   },
   "overrides": {
     "diff": "^8.0.4",
